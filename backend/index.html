@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pura Sonrisa — Sistema Dental</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D2B45;--navy-mid:#1A3D5C;--navy-light:#2A5275;
+  --aqua:#1AAFB9;--aqua-light:#E0F7F9;--aqua-mid:#B2EBF0;
+  --gold:#C9A84C;--gold-light:#FFF8E7;--gold-mid:#F5E6C0;
+  --cream:#FAFAF8;--white:#FFFFFF;--border:#E8EDF2;
+  --text:#1a1a2e;--text-mid:#4A5568;--text-soft:#8A97A8;
+  --danger:#E05252;--danger-light:#FDECEC;
+  --warn:#E88B2B;--warn-light:#FFF3E0;
+  --success:#2E9E6B;--success-light:#E6F7F0;
+  --info:#2A6DB5;--info-light:#EBF3FC;
+  --shadow-sm:0 1px 4px rgba(13,43,69,.07);
+  --shadow-md:0 4px 16px rgba(13,43,69,.1);
+  --shadow-lg:0 12px 40px rgba(13,43,69,.15);
+  --radius:12px;--radius-lg:18px;
+  --purple:#7C5CBF;--purple-light:#F0EBFF;--purple-mid:#D4C5F5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--text);height:100vh;overflow:hidden}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 50%,#0A2035 100%);display:flex;align-items:center;justify-content:center;z-index:9999;overflow:hidden}
+.login-dots{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none}
+.dot{position:absolute;border-radius:50%;background:rgba(26,175,185,.15);animation:floatDot linear infinite}
+@keyframes floatDot{0%{transform:translateY(100vh) scale(0);opacity:0}20%{opacity:1}100%{transform:translateY(-100px) scale(1);opacity:0}}
+.login-card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:44px 40px;width:420px;max-width:96vw;box-shadow:0 32px 80px rgba(0,0,0,.4);position:relative;z-index:1;animation:loginIn .5s ease-out}
+@keyframes loginIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.login-logo{width:64px;height:64px;background:linear-gradient(135deg,var(--aqua),#0E8F99);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px;box-shadow:0 8px 24px rgba(26,175,185,.4)}
+.login-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;text-align:center;margin-bottom:4px}
+.login-sub{font-size:13px;color:rgba(255,255,255,.45);text-align:center;margin-bottom:32px}
+.login-field{margin-bottom:14px}
+.login-label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.login-input{width:100%;padding:12px 14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);border-radius:10px;font-size:13px;color:#fff;font-family:'DM Sans',sans-serif;outline:none;transition:all .2s}
+.login-input::placeholder{color:rgba(255,255,255,.25)}
+.login-input:focus{border-color:var(--aqua);background:rgba(26,175,185,.08);box-shadow:0 0 0 3px rgba(26,175,185,.15)}
+.login-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--aqua),#0E8F99);border:none;border-radius:10px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;transition:all .2s;box-shadow:0 4px 16px rgba(26,175,185,.35)}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(26,175,185,.4)}
+.login-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.login-error{background:rgba(224,82,82,.15);border:1px solid rgba(224,82,82,.3);border-radius:8px;padding:9px 12px;font-size:12px;color:#f87171;text-align:center;margin-top:12px;display:none}
+.login-footer{text-align:center;font-size:11px;color:rgba(255,255,255,.25);margin-top:24px}
+.login-hints{margin-top:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
+.login-hints-title{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;font-weight:700}
+.login-hint-row{font-size:11px;color:rgba(255,255,255,.45);margin-bottom:4px}
+
+/* ── APP ── */
+.app{display:flex;height:100vh}
+.sidebar{width:240px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-mid) 60%,var(--navy-light) 100%);display:flex;flex-direction:column;flex-shrink:0;position:relative;overflow:hidden;transition:width .3s}
+.sidebar.collapsed{width:60px}
+.sidebar::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;background:radial-gradient(circle,rgba(26,175,185,.15) 0%,transparent 70%);pointer-events:none}
+.logo-wrap{padding:20px 20px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:12px;overflow:hidden}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--aqua),#0E8F99);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 4px 12px rgba(26,175,185,.35)}
+.logo-text{overflow:hidden;transition:opacity .2s}
+.sidebar.collapsed .logo-text{opacity:0;width:0}
+.logo-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#fff;white-space:nowrap}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.4);white-space:nowrap}
+.nav{padding:12px 10px;flex:1;overflow-y:auto;overflow-x:hidden}
+.nav-section{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px 5px;margin-top:8px;white-space:nowrap;overflow:hidden}
+.sidebar.collapsed .nav-section{opacity:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);transition:all .2s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left;position:relative;white-space:nowrap;overflow:hidden}
+.nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
+.nav-item.active{background:rgba(26,175,185,.2);color:#fff;font-weight:600}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;height:60%;width:3px;background:var(--aqua);border-radius:0 3px 3px 0}
+.nav-item.ai-nav.active{background:rgba(124,92,191,.25)}
+.nav-item.ai-nav.active::before{background:var(--purple)}
+.nav-label{transition:opacity .2s;overflow:hidden}
+.sidebar.collapsed .nav-label{opacity:0;width:0}
+.nav-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.nbadge{margin-left:auto;background:var(--danger);color:#fff;font-size:10px;padding:1px 7px;border-radius:20px;font-weight:700;flex-shrink:0}
+.sidebar.collapsed .nbadge{display:none}
+.ai-badge-nav{margin-left:auto;background:linear-gradient(135deg,#7C5CBF,#5A3A9F);color:#fff;font-size:9px;padding:2px 7px;border-radius:10px;font-weight:700;flex-shrink:0}
+.sidebar.collapsed .ai-badge-nav{display:none}
+.nav-bottom{padding:12px 10px;border-top:1px solid rgba(255,255,255,.08)}
+.doc-card{background:rgba(255,255,255,.06);border-radius:9px;padding:10px;display:flex;align-items:center;gap:10px;overflow:hidden;cursor:pointer;transition:background .15s}
+.doc-card:hover{background:rgba(255,255,255,.1)}
+.doc-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--aqua),#0E8F99);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-weight:700;color:#fff;font-family:'Playfair Display',serif}
+.doc-info{overflow:hidden;transition:opacity .2s}
+.sidebar.collapsed .doc-info{opacity:0;width:0}
+.doc-name{font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.doc-role{font-size:10px;color:rgba(255,255,255,.4);white-space:nowrap}
+.sidebar-toggle{position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--navy-mid);border:2px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;color:rgba(255,255,255,.6);z-index:10;transition:all .2s}
+.sidebar-toggle:hover{background:var(--navy-light);color:#fff}
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.page-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy)}
+.page-sub{font-size:11px;color:var(--text-soft);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:7px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--text-mid);transition:all .18s;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.btn:hover{background:#F5F7FA;border-color:#d0d7e0}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.btn-aqua{background:var(--aqua);color:#fff;border-color:var(--aqua);font-weight:600}
+.btn-aqua:hover{background:#0E9AA4}
+.btn-danger{background:var(--danger-light);color:var(--danger);border-color:#f7c5c5}
+.btn-gold{background:var(--gold-light);color:var(--gold);border-color:var(--gold-mid);font-weight:600}
+.btn-purple{background:var(--purple);color:#fff;border-color:var(--purple);font-weight:600}
+.btn-purple-soft{background:var(--purple-light);color:var(--purple);border-color:var(--purple-mid);font-weight:600}
+.btn-success{background:var(--success-light);color:var(--success);border-color:#a8dfc7;font-weight:600}
+.btn-sm{padding:5px 11px;font-size:11px;border-radius:7px}
+.content{padding:20px 24px;flex:1;overflow-y:auto}
+.page{display:none}
+.page.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;transition:all .2s;position:relative;overflow:hidden;cursor:pointer}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.stat-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.stat-label{font-size:11px;color:var(--text-soft);margin-bottom:5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.stat-value{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy)}
+.stat-sub{font-size:11px;color:var(--text-soft);margin-top:4px}
+.two-col{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm)}
+.card-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.pill{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.p-pending{background:var(--warn-light);color:var(--warn)}
+.p-done{background:var(--success-light);color:var(--success)}
+.p-urgent{background:var(--danger-light);color:var(--danger)}
+.p-info{background:var(--info-light);color:var(--info)}
+.p-cancel{background:#F1EFE8;color:#7a7a72}
+.p-gold{background:var(--gold-light);color:var(--gold)}
+.p-purple{background:var(--purple-light);color:var(--purple)}
+.appt-row{display:flex;align-items:center;gap:10px;padding:9px;border-radius:9px;cursor:pointer;transition:all .15s;border:1.5px solid transparent}
+.appt-row:hover{background:#F7F9FC;border-color:var(--border)}
+.tooth-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.filter-row{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.fb{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;border:1.5px solid var(--border);background:var(--white);cursor:pointer;color:var(--text-mid);transition:all .15s;font-family:'DM Sans',sans-serif}
+.fb:hover{border-color:var(--aqua);color:var(--aqua)}
+.fb.active{background:var(--aqua-light);border-color:var(--aqua);color:#0A8C96;font-weight:700}
+.view-tabs{display:flex;background:#F0F3F7;border-radius:8px;padding:3px;gap:2px}
+.vt{padding:5px 12px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--text-soft);font-family:'DM Sans',sans-serif;transition:all .15s}
+.vt.active{background:var(--white);color:var(--navy);font-weight:700;box-shadow:var(--shadow-sm)}
+.week-grid{display:grid;grid-template-columns:48px repeat(7,1fr);border:1.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--white)}
+.day-header{background:#F7F9FC;padding:9px 4px;text-align:center;border-bottom:1.5px solid var(--border);border-left:1.5px solid var(--border)}
+.day-name{font-size:9px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.day-num{font-size:15px;font-weight:700;color:var(--navy);margin-top:2px;font-family:'Playfair Display',serif}
+.today-circle{background:var(--aqua);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin:2px auto 0;font-size:13px;font-weight:700;font-family:'Playfair Display',serif}
+.time-col{font-size:10px;color:var(--text-soft);padding:5px 4px;text-align:right;border-bottom:1px solid #F0F3F7;border-right:1.5px solid var(--border);background:#FAFBFD;font-weight:500}
+.cal-cell{border-bottom:1px solid #F0F3F7;border-left:1.5px solid var(--border);padding:2px;min-height:40px;cursor:pointer;transition:background .12s}
+.cal-cell:hover{background:var(--aqua-light)}
+.cal-ev{font-size:10px;padding:2px 6px;border-radius:5px;margin-bottom:2px;cursor:pointer;font-weight:600;border-left:3px solid;line-height:1.3}
+.ev-aqua{background:var(--aqua-light);color:#0A7A82;border-color:var(--aqua)}
+.ev-navy{background:#E8EDF5;color:var(--navy);border-color:var(--navy)}
+.ev-gold{background:var(--gold-light);color:#8A6A1A;border-color:var(--gold)}
+.ev-danger{background:var(--danger-light);color:#B03030;border-color:var(--danger)}
+.ev-success{background:var(--success-light);color:#1E7050;border-color:var(--success)}
+.patient-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:16px}
+.pat-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:14px;cursor:pointer;transition:all .18s}
+.pat-card:hover{border-color:var(--aqua);box-shadow:0 4px 16px rgba(26,175,185,.12);transform:translateY(-1px)}
+.pat-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;font-family:'Playfair Display',serif;font-weight:700;color:#fff}
+.pat-info-row{display:flex;justify-content:space-between;font-size:11px;color:var(--text-soft);margin-bottom:4px}
+.pat-info-row span:last-child{color:var(--text);font-weight:600}
+.odonto{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:18px}
+.dtable{width:100%;border-collapse:collapse}
+.dtable th{font-size:10px;color:var(--text-soft);text-align:left;padding:10px 14px;border-bottom:1.5px solid var(--border);font-weight:700;background:#F7F9FC;text-transform:uppercase;letter-spacing:.06em}
+.dtable td{font-size:12px;color:var(--text);padding:10px 14px;border-bottom:1px solid var(--border)}
+.dtable tr:last-child td{border-bottom:none}
+.dtable tr:hover td{background:#FAFBFD}
+.progress-bar{height:5px;border-radius:4px;background:#EDF0F5;overflow:hidden;margin-top:4px;width:80px}
+.progress-fill{height:100%;border-radius:4px}
+.alert-item{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:9px;margin-bottom:7px;border:1px solid transparent;cursor:pointer;transition:all .15s}
+.alert-item:hover{filter:brightness(.97);transform:translateX(2px)}
+.al-warn{background:var(--warn-light);border-color:#f5d5a8}
+.al-danger{background:var(--danger-light);border-color:#f5c5c5}
+.al-aqua{background:var(--aqua-light);border-color:var(--aqua-mid)}
+.al-gold{background:var(--gold-light);border-color:var(--gold-mid)}
+.al-purple{background:var(--purple-light);border-color:var(--purple-mid)}
+.alert-title{font-size:12px;font-weight:700}
+.alert-sub{font-size:11px;margin-top:1px;opacity:.8}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(13,43,69,.5);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:20px;width:500px;max-width:96vw;max-height:92vh;overflow:hidden;box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
+.modal-header{padding:20px 24px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0}
+.modal-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy)}
+.modal-sub{font-size:11px;color:var(--text-soft);margin-top:2px}
+.modal-close{width:28px;height:28px;border-radius:7px;border:none;background:#F0F3F7;color:var(--text-soft);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-close:hover{background:var(--border)}
+.modal-body{padding:0 24px 8px;overflow-y:auto;flex:1}
+.modal-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;gap:7px;justify-content:flex-end;background:#FAFBFC;flex-shrink:0;border-radius:0 0 20px 20px}
+.steps{display:flex;border-bottom:1.5px solid var(--border);flex-shrink:0;background:var(--cream)}
+.step{flex:1;padding:11px 8px;font-size:10px;font-weight:600;color:var(--text-soft);border-bottom:2.5px solid transparent;transition:all .2s;text-align:center;letter-spacing:.03em}
+.step.active{color:var(--aqua);border-color:var(--aqua)}
+.step.done{color:var(--success);border-color:var(--success)}
+.form-group{margin-bottom:13px}
+.form-label{font-size:11px;color:var(--text-mid);margin-bottom:5px;display:block;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.form-input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);transition:all .18s}
+.form-input:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 3px rgba(26,175,185,.12)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conf-box{background:linear-gradient(135deg,var(--aqua-light),#F0FAFB);border:1.5px solid var(--aqua-mid);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.conf-title{font-size:12px;font-weight:700;color:var(--aqua);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.conf-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.conf-item-label{font-size:10px;color:var(--text-soft);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.conf-item-val{font-size:12px;font-weight:500;color:var(--navy)}
+.conf-note{background:var(--gold-light);border:1px solid var(--gold-mid);border-radius:8px;padding:10px 12px;font-size:11px;color:#7A5E1A;display:flex;align-items:center;gap:7px}
+.section-label{font-size:10px;font-weight:700;color:var(--aqua);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;margin-top:12px;padding-bottom:4px;border-bottom:1px solid var(--aqua-mid)}
+.tl{display:flex;gap:12px;margin-bottom:12px}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tl-line{flex:1;width:1.5px;background:var(--border);margin-top:4px}
+.empty-state{text-align:center;padding:48px 20px;color:var(--text-soft)}
+.es-icon{font-size:40px;margin-bottom:12px;opacity:.5}
+.es-text{font-size:13px;font-weight:500}
+.search-wrap{position:relative;flex:1}
+.search-wrap input{width:100%;padding:9px 12px 9px 34px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);transition:all .18s}
+.search-wrap input:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 3px rgba(26,175,185,.1)}
+.search-wrap::before{content:'🔍';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:11px;font-size:13px;font-weight:500;z-index:9999;box-shadow:var(--shadow-lg);transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;display:flex;align-items:center;gap:9px;font-family:'DM Sans',sans-serif}
+.toast.show{transform:translateY(0);opacity:1}
+.spin{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--aqua);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── IA CHAT ── */
+.ai-page{display:grid;grid-template-columns:220px 1fr;height:100%;overflow:hidden}
+.ai-sidebar{background:linear-gradient(180deg,#1a0e35 0%,#2d1a5e 100%);border-right:1px solid rgba(124,92,191,.2);display:flex;flex-direction:column;overflow:hidden}
+.ai-sidebar-header{padding:16px 14px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ai-main{display:flex;flex-direction:column;overflow:hidden;background:var(--cream)}
+.ai-topbar{padding:12px 18px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ai-chat{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.ai-welcome{text-align:center;padding:40px 14px;max-width:480px;margin:0 auto}
+.ai-welcome-icon{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--purple),#5A3A9F);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;box-shadow:0 8px 24px rgba(124,92,191,.3)}
+.ai-welcome-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.ai-welcome-sub{font-size:13px;color:var(--text-soft);line-height:1.7;margin-bottom:18px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ai-chip{padding:7px 14px;border-radius:20px;background:var(--purple-light);border:1.5px solid var(--purple-mid);color:var(--purple);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.ai-chip:hover{background:var(--purple-mid);transform:translateY(-1px)}
+.ai-msg{display:flex;gap:9px;max-width:88%}
+.ai-msg.user{align-self:flex-end;flex-direction:row-reverse}
+.ai-msg-av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px}
+.ai-msg-av.bot{background:linear-gradient(135deg,var(--purple),#5A3A9F)}
+.ai-msg-av.user{background:linear-gradient(135deg,var(--aqua),#0E8F99)}
+.ai-bubble{padding:11px 14px;border-radius:13px;font-size:13px;line-height:1.7}
+.ai-bubble.bot{background:var(--white);border:1.5px solid var(--border);color:var(--text);border-radius:4px 13px 13px 13px;box-shadow:var(--shadow-sm)}
+.ai-bubble.user{background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;border-radius:13px 4px 13px 13px}
+.ai-bubble p{margin-bottom:8px}
+.ai-bubble p:last-child{margin-bottom:0}
+.ai-bubble ul,.ai-bubble ol{padding-left:16px;margin:6px 0}
+.ai-bubble li{margin-bottom:4px}
+.ai-time{font-size:10px;color:var(--text-soft);margin-top:4px;padding:0 3px}
+.ai-thinking .ai-bubble.bot{display:flex;align-items:center;gap:8px;color:var(--text-soft);font-size:12px;padding:10px 14px}
+.dots{display:flex;gap:4px}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:dp 1.4s infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dp{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.ai-input-area{padding:12px 18px 16px;background:var(--white);border-top:1px solid var(--border);flex-shrink:0}
+.ai-input-wrap{display:flex;align-items:flex-end;gap:8px;background:#F7F9FC;border:2px solid var(--border);border-radius:13px;padding:10px 12px;transition:all .2s}
+.ai-input-wrap:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,92,191,.1)}
+.ai-textarea{flex:1;border:none;background:transparent;resize:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;min-height:38px;max-height:120px;line-height:1.6}
+.ai-textarea::placeholder{color:var(--text-soft)}
+.ai-send{width:34px;height:34px;border-radius:9px;background:var(--purple);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;transition:all .15s;flex-shrink:0}
+.ai-send:hover{background:#6A4DAD;transform:scale(1.05)}
+.ai-send:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.ai-hint{font-size:10px;color:var(--text-soft);margin-top:7px;text-align:center}
+.ai-mode-btn{display:flex;align-items:center;gap:9px;padding:10px;border-radius:9px;cursor:pointer;font-size:11px;font-weight:500;color:rgba(255,255,255,.55);transition:all .2s;margin-bottom:3px;border:1.5px solid transparent;background:none;width:100%;text-align:left}
+.ai-mode-btn:hover{background:rgba(124,92,191,.2);color:rgba(255,255,255,.85)}
+.ai-mode-btn.active{background:rgba(124,92,191,.3);color:#fff;border-color:rgba(124,92,191,.4)}
+.ai-mode-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ai-mode-name{font-weight:600;font-size:11px;margin-bottom:1px}
+.ai-mode-desc{font-size:9px;opacity:.6;line-height:1.3}
+.ai-upload-prev{display:none;background:var(--purple-light);border:1.5px dashed var(--purple-mid);border-radius:9px;padding:9px 11px;align-items:center;gap:9px;margin-bottom:9px}
+.notif-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;transition:all .18s}
+.notif-card:hover{box-shadow:var(--shadow-md)}
+.notif-card.unread{border-left:4px solid var(--aqua)}
+.notif-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.wa-item{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#F7F9FC;border-radius:9px;margin-bottom:8px;border:1.5px solid var(--border)}
+.user-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;transition:all .18s}
+.user-card:hover{box-shadow:var(--shadow-md)}
+.user-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0;font-family:'Playfair Display',serif}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:#d0d7e0;border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ── ACCESO DENEGADO ── */
+.access-denied{display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;text-align:center;color:var(--text-soft)}
+.access-denied .icon{font-size:56px;margin-bottom:16px;opacity:.4}
+.access-denied h3{font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px}
+.access-denied p{font-size:13px;max-width:340px}
+
+/* ── DOCTORES ── */
+.doctors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:28px}
+.doctor-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .22s;cursor:pointer}
+.doctor-card:hover{box-shadow:0 8px 28px rgba(13,43,69,.14);transform:translateY(-3px);border-color:var(--aqua)}
+.doctor-avatar{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;overflow:hidden}
+.doctor-body{padding:16px}
+.doctor-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--navy)}
+.doctor-spec{font-size:11px;color:var(--aqua);font-weight:600;margin-top:2px}
+.doctor-info{font-size:11px;color:var(--text-soft);margin-top:6px;line-height:1.6}
+.doctor-btn{width:100%;margin-top:12px;justify-content:center;background:var(--aqua);color:#fff;border-color:var(--aqua);font-weight:700;font-size:12px}
+.doctor-btn:hover{background:#0E9AA4}
+
+/* ── BOOKING PÚBLICO ── */
+#booking-page{display:none;position:fixed;inset:0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);overflow-y:auto;z-index:8000;align-items:flex-start;justify-content:center;padding:40px 20px}
+#booking-page.open{display:flex}
+.booking-box{background:var(--white);border-radius:24px;width:520px;max-width:100%;padding:36px;box-shadow:var(--shadow-lg)}
+
+/* ── PRINT FACTURA ── */
+@media print {
+  body *{visibility:hidden}
+  #print-zone,#print-zone *{visibility:visible}
+  #print-zone{position:fixed;inset:0;background:#fff;z-index:99999;padding:0}
+  .no-print{display:none!important}
+}
+#print-zone{display:none}
+
+/* ── FACTURA DOCUMENTO ── */
+.fac-doc{background:#fff;width:700px;max-width:100%;font-family:'DM Sans',sans-serif;border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,.12)}
+.fac-band{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:28px 36px 24px;position:relative;overflow:hidden}
+.fac-band::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(26,175,185,.12)}
+.fac-band-inner{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.fac-clinic-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff}
+.fac-clinic-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:3px}
+.fac-clinic-info{font-size:9px;color:rgba(255,255,255,.4);margin-top:7px;line-height:1.8}
+.fac-type-badge{text-align:right}
+.fac-type-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;letter-spacing:.04em}
+.fac-num{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px}
+.fac-date{font-size:10px;color:rgba(255,255,255,.45)}
+.fac-accent{height:3px;background:linear-gradient(90deg,var(--gold),#e8bb55,var(--gold))}
+.fac-body{padding:28px 36px}
+.fac-meta-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.fac-meta-box{background:#F7F9FC;border-radius:9px;padding:14px;border:1px solid var(--border)}
+.fac-meta-title{font-size:9px;font-weight:700;color:var(--aqua);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.fac-meta-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.fac-meta-line{font-size:10px;color:var(--text-mid);margin-bottom:2px}
+.fac-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.fac-table thead tr{background:var(--navy)}
+.fac-table thead th{font-size:9px;font-weight:700;color:rgba(255,255,255,.75);padding:9px 12px;text-align:left;text-transform:uppercase;letter-spacing:.08em}
+.fac-table thead th:last-child{text-align:right}
+.fac-table tbody td{font-size:11px;padding:9px 12px;border-bottom:1px solid #EDF0F5}
+.fac-table tbody td:last-child{text-align:right;font-weight:600}
+.fac-totals{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-bottom:16px}
+.fac-total-row{display:flex;gap:50px;font-size:11px}
+.fac-total-row.big{font-size:14px;font-weight:700;border-top:1.5px solid var(--border);margin-top:6px;padding-top:8px}
+.fac-total-row.big span:last-child{font-family:'Playfair Display',serif;font-size:18px;color:var(--aqua)}
+.fac-stamp{display:inline-block;border:2.5px solid var(--success);color:var(--success);border-radius:50%;width:80px;height:80px;line-height:1.2;text-align:center;font-weight:700;font-size:11px;padding-top:24px;font-family:'Playfair Display',serif;transform:rotate(-15deg);position:absolute;top:36px;right:36px}
+.fac-stamp.pend{border-color:var(--gold);color:var(--gold)}
+.fac-footer-doc{border-top:1px solid var(--border);padding-top:12px;text-align:center;font-size:9px;color:var(--text-soft);line-height:1.8}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-dots" id="login-dots"></div>
+  <div class="login-card">
+    <div class="login-logo">🦷</div>
+    <div class="login-title">Pura Sonrisa</div>
+    <div class="login-sub">Sistema de Gestión Dental · Acceso seguro</div>
+    <div class="login-field">
+      <label class="login-label">Correo electrónico</label>
+      <input class="login-input" id="li-email" type="email" placeholder="correo@ejemplo.com" onkeydown="loginKey(event)" autocomplete="email">
+    </div>
+    <div class="login-field">
+      <label class="login-label">Contraseña</label>
+      <input class="login-input" id="li-pass" type="password" placeholder="••••••••" onkeydown="loginKey(event)" autocomplete="current-password">
+    </div>
+    <button class="login-btn" id="login-btn" onclick="doLogin()">Iniciar sesión</button>
+    <div class="login-error" id="login-error">Correo o contraseña incorrectos</div>
+    <div class="login-hints">
+      <div class="login-hints-title">Accesos de prueba</div>
+      <div class="login-hint-row">Admin: slatersanchez2006@gmail.com / Slater2006</div>
+      <div class="login-hint-row">Doctor: andres@clinica.cr / doctor123</div>
+      <div class="login-hint-row">Recepcionista: recep@clinica.cr / recep123</div>
+    </div>
+    <div class="login-footer">Pura Sonrisa © 2026 · Clínica Dental Costa Rica</div>
+  </div>
+</div>
+
+<!-- BOOKING PÚBLICO -->
+<div id="booking-page">
+  <div class="booking-box">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="width:52px;height:52px;background:linear-gradient(135deg,var(--aqua),#0E8F99);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px">🦷</div>
+      <h2 style="font-family:'Playfair Display',serif;color:var(--navy)" id="bk-doc-title">Agendar cita en línea</h2>
+      <p style="font-size:13px;color:var(--text-soft);margin-top:4px">Pura Sonrisa — Clínica Dental</p>
+    </div>
+    <div id="booking-form">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Nombre completo *</label><input class="form-input" id="bk-nombre" placeholder="Su nombre"></div>
+        <div class="form-group"><label class="form-label">Teléfono *</label><input class="form-input" id="bk-tel" placeholder="+506 8888-0000"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-input" id="bk-email" type="email"></div>
+        <div class="form-group"><label class="form-label">Fecha *</label><input class="form-input" id="bk-fecha" type="date" onchange="loadHorasDisponibles()"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Tipo de cita *</label>
+        <select class="form-input" id="bk-tipo"><option value="">Seleccionar...</option><option>Limpieza dental</option><option>Ortodoncia</option><option>Extracción</option><option>Endodoncia</option><option>Blanqueamiento</option><option>Revisión general</option><option>Urgencia</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Hora disponible *</label>
+        <div id="horas-disp" style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;min-height:44px"><span style="font-size:12px;color:var(--text-soft);align-self:center">Selecciona una fecha primero...</span></div>
+      </div>
+      <div class="form-group" id="bk-dentista-row" style="display:none"><label class="form-label">Dentista seleccionado</label><input class="form-input" id="bk-dentista" readonly style="background:#F7F9FC"></div>
+      <div class="form-group"><label class="form-label">Notas o síntomas</label><textarea class="form-input" id="bk-notas" rows="2" style="resize:vertical"></textarea></div>
+      <button class="btn btn-aqua" style="width:100%;justify-content:center;padding:13px;font-size:14px" onclick="enviarBooking()">📅 Solicitar cita</button>
+    </div>
+    <div id="booking-success" style="display:none;text-align:center;padding:20px">
+      <div style="font-size:48px;margin-bottom:12px">✅</div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px">¡Cita solicitada!</h3>
+      <p style="font-size:13px;color:var(--text-mid);margin-bottom:16px">Se enviará confirmación por WhatsApp.</p>
+      <div id="bk-wa-link" style="margin-bottom:16px"></div>
+      <button class="btn" onclick="closeBk()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ZONA DE IMPRESIÓN (invisible en pantalla) -->
+<div id="print-zone"></div>
+
+<!-- MAIN APP -->
+<div class="app" id="app" style="display:none">
+  <div class="sidebar" id="sidebar">
+    <div class="logo-wrap">
+      <div class="logo-icon">🦷</div>
+      <div class="logo-text"><div class="logo-name">Pura Sonrisa</div><div class="logo-sub">Clínica Dental</div></div>
+    </div>
+    <div class="sidebar-toggle" onclick="toggleSidebar()" id="sidebar-toggle">◀</div>
+    <nav class="nav">
+      <div class="nav-section">Principal</div>
+      <button class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">📊</span><span class="nav-label">Panel principal</span></button>
+      <button class="nav-item" onclick="showPage('agenda',this)"><span class="nav-icon">📅</span><span class="nav-label">Agenda y citas</span><span class="nbadge" id="badge-agenda" style="display:none"></span></button>
+      <div class="nav-section">Pacientes</div>
+      <button class="nav-item" onclick="showPage('pacientes',this)"><span class="nav-icon">👤</span><span class="nav-label">Expedientes</span></button>
+      <button class="nav-item" onclick="showPage('tratamientos',this)"><span class="nav-icon">🦷</span><span class="nav-label">Tratamientos</span></button>
+      <button class="nav-item" onclick="showPage('notificaciones',this)"><span class="nav-icon">🔔</span><span class="nav-label">Notificaciones</span><span class="nbadge" id="badge-notif">3</span></button>
+      <div class="nav-section">IA Clínica</div>
+      <button class="nav-item ai-nav" onclick="showPage('asistente',this)"><span class="nav-icon">🤖</span><span class="nav-label">Asistente IA</span><span class="ai-badge-nav">BETA</span></button>
+      <div class="nav-section">Gestión</div>
+      <button class="nav-item" onclick="showPage('inventario',this)"><span class="nav-icon">📦</span><span class="nav-label">Inventario</span></button>
+      <button class="nav-item nav-gestion" id="nav-finanzas" onclick="showPage('finanzas',this)"><span class="nav-icon">💰</span><span class="nav-label">Facturación</span></button>
+      <button class="nav-item" onclick="showPage('doctores',this)"><span class="nav-icon">👨‍⚕️</span><span class="nav-label">Nuestros Doctores</span></button>
+      <button class="nav-item" onclick="showPage('whatsapp',this)"><span class="nav-icon">📱</span><span class="nav-label">WhatsApp</span></button>
+      <div class="nav-section nav-gestion" id="nav-admin-section">Admin</div>
+      <button class="nav-item nav-gestion" id="nav-usuarios" onclick="showPage('usuarios',this)"><span class="nav-icon">👥</span><span class="nav-label">Usuarios</span></button>
+    </nav>
+    <div class="nav-bottom">
+      <div class="doc-card" onclick="doLogout()" title="Cerrar sesión">
+        <div class="doc-av" id="sidebar-av">A</div>
+        <div class="doc-info"><div class="doc-name" id="sidebar-name">Usuario</div><div class="doc-role" id="sidebar-role">Rol</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="topbar">
+        <div><div class="page-title">Panel principal</div><div class="page-sub" id="dash-date"></div></div>
+        <div class="topbar-right">
+          <button class="btn" onclick="openBookingPublic()">🌐 Cita online</button>
+          <button class="btn btn-purple-soft" onclick="showPage('asistente',document.querySelector('.ai-nav'))">🤖 Asistente IA</button>
+          <button class="btn btn-aqua" onclick="openNuevaCita()">+ Nueva cita</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="stats-grid" id="dash-stats"></div>
+        <div class="two-col">
+          <div class="card"><div class="card-title">Citas de hoy <button class="btn btn-sm btn-aqua" onclick="openNuevaCita()">+ Nueva</button></div><div id="dash-appts"></div></div>
+          <div class="card"><div class="card-title">Alertas clínicas</div><div id="dash-alerts"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENDA -->
+    <div id="page-agenda" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Agenda y citas</div><div class="page-sub" id="agenda-lbl"></div></div>
+        <div class="topbar-right">
+          <div class="view-tabs"><button class="vt active" id="tab-sem" onclick="setView('semana')">Semana</button><button class="vt" id="tab-lst" onclick="setView('lista')">Lista</button></div>
+          <button class="btn" onclick="prevWeek()">← Ant.</button>
+          <button class="btn" onclick="goToday()">Hoy</button>
+          <button class="btn" onclick="nextWeek()">Sig. →</button>
+          <button class="btn btn-aqua" onclick="openNuevaCita()">+ Nueva cita</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="filter-row">
+          <button class="fb active" onclick="setFilter('todas',this)">Todas</button>
+          <button class="fb" onclick="setFilter('Limpieza dental',this)">Limpieza</button>
+          <button class="fb" onclick="setFilter('Ortodoncia',this)">Ortodoncia</button>
+          <button class="fb" onclick="setFilter('Extracción',this)">Extracción</button>
+          <button class="fb" onclick="setFilter('Endodoncia',this)">Endodoncia</button>
+          <button class="fb" onclick="setFilter('Urgencia',this)">Urgencias</button>
+        </div>
+        <div id="agenda-view"></div>
+      </div>
+    </div>
+
+    <!-- PACIENTES -->
+    <div id="page-pacientes" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Expedientes clínicos</div><div class="page-sub" id="pac-sub"></div></div>
+        <div class="topbar-right"><button class="btn btn-aqua" onclick="openNuevoPaciente()">+ Nuevo paciente</button></div>
+      </div>
+      <div class="content">
+        <div style="display:flex;gap:8px;margin-bottom:16px">
+          <div class="search-wrap"><input type="text" id="psearch" placeholder="Buscar por nombre, cédula o teléfono..." oninput="renderPacientes()"></div>
+        </div>
+        <div class="patient-grid" id="plist"></div>
+        <div id="rpanel"></div>
+      </div>
+    </div>
+
+    <!-- TRATAMIENTOS -->
+    <div id="page-tratamientos" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Planes de tratamiento</div><div class="page-sub">Gestión de tratamientos activos</div></div>
+        <div class="topbar-right">
+          <div class="view-tabs">
+            <button class="vt active" onclick="setTxFilter('activo',this)">Activos</button>
+            <button class="vt" onclick="setTxFilter('todos',this)">Todos</button>
+            <button class="vt" onclick="setTxFilter('completado',this)">Completados</button>
+          </div>
+          <button class="btn btn-aqua" onclick="openNuevoTratamiento()">+ Nuevo plan</button>
+        </div>
+      </div>
+      <div class="content"><div class="card" style="padding:0;overflow:hidden"><table class="dtable"><thead><tr><th>Paciente</th><th>Tratamiento</th><th>Inicio</th><th>Sesiones</th><th>Progreso</th><th>Costo</th><th>Estado</th><th></th></tr></thead><tbody id="tx-body"></tbody></table></div></div>
+    </div>
+
+    <!-- NOTIFICACIONES -->
+    <div id="page-notificaciones" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Notificaciones</div><div class="page-sub" id="notif-lbl"></div></div>
+        <div class="topbar-right">
+          <button class="btn" onclick="marcarTodasLeidas()">✓ Marcar leídas</button>
+          <button class="btn btn-aqua" onclick="openNuevoRecordatorio()">+ Recordatorio</button>
+        </div>
+      </div>
+      <div class="content" id="notif-cnt"></div>
+    </div>
+
+    <!-- ASISTENTE IA -->
+    <div id="page-asistente" class="page" style="height:100%;padding:0;overflow:hidden">
+      <div class="ai-page">
+        <div class="ai-sidebar">
+          <div class="ai-sidebar-header">
+            <div style="display:flex;align-items:center;gap:9px">
+              <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#7C5CBF,#5A3A9F);display:flex;align-items:center;justify-content:center;font-size:16px">🤖</div>
+              <div><div style="font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:#fff">Asistente Clínico</div><div style="font-size:9px;color:rgba(255,255,255,.4)">Claude AI · Dental</div></div>
+            </div>
+          </div>
+          <div style="padding:10px 8px;flex:1;overflow-y:auto">
+            <div style="font-size:9px;color:rgba(255,255,255,.3);letter-spacing:.14em;text-transform:uppercase;padding:4px 7px 7px">Modos</div>
+            <button class="ai-mode-btn active" id="mode-btn-libre" onclick="setAIMode('libre',this)"><div class="ai-mode-icon" style="background:rgba(124,92,191,.2)">💬</div><div><div class="ai-mode-name">Chat libre</div><div class="ai-mode-desc">Cualquier consulta</div></div></button>
+            <button class="ai-mode-btn" id="mode-btn-rx" onclick="setAIMode('rx',this)"><div class="ai-mode-icon" style="background:rgba(224,82,82,.2)">🩻</div><div><div class="ai-mode-name">Análisis dental</div><div class="ai-mode-desc">Radiografías y casos</div></div></button>
+            <button class="ai-mode-btn" id="mode-btn-triaje" onclick="setAIMode('triaje',this)"><div class="ai-mode-icon" style="background:rgba(46,158,107,.2)">🩺</div><div><div class="ai-mode-name">Triaje</div><div class="ai-mode-desc">Clasificar urgencia</div></div></button>
+            <button class="ai-mode-btn" id="mode-btn-plan" onclick="setAIMode('plan',this)"><div class="ai-mode-icon" style="background:rgba(26,175,185,.2)">📋</div><div><div class="ai-mode-name">Plan de tratamiento</div><div class="ai-mode-desc">Verificar coherencia</div></div></button>
+          </div>
+          <div style="padding:10px 8px;border-top:1px solid rgba(255,255,255,.07)">
+            <button class="btn btn-sm" onclick="clearAIChat()" style="width:100%;justify-content:center;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.5);font-size:10px">🗑 Limpiar chat</button>
+          </div>
+        </div>
+        <div class="ai-main">
+          <div class="ai-topbar">
+            <div style="display:flex;align-items:center;gap:9px">
+              <div id="ai-badge-icon" style="width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(124,92,191,.12)">💬</div>
+              <div><div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--navy)" id="ai-badge-name">Chat con IA Dental</div><div style="font-size:11px;color:var(--text-soft)" id="ai-badge-desc">Consultas clínicas, protocolos y más</div></div>
+            </div>
+            <button class="btn btn-sm btn-purple-soft" onclick="exportarConvIA()">📄 Exportar</button>
+          </div>
+          <div class="ai-chat" id="ai-chat">
+            <div id="ai-welcome" class="ai-welcome">
+              <div class="ai-welcome-icon">🤖</div>
+              <div class="ai-welcome-title">Asistente Clínico Dental</div>
+              <div class="ai-welcome-sub">Soy tu asistente dental con IA. Puedo responder preguntas clínicas, ayudarte con dudas sobre tratamientos, revisar protocolos, y conversar sobre cualquier tema dental.</div>
+              <div class="ai-chips">
+                <span class="ai-chip" onclick="sendQuickMsg('¿Cuál es el protocolo para una extracción dental simple?')">📋 Protocolo extracción</span>
+                <span class="ai-chip" onclick="sendQuickMsg('¿Qué antibióticos se usan en odontología?')">💊 Antibióticos</span>
+                <span class="ai-chip" onclick="sendQuickMsg('Tengo un paciente con dolor agudo pulsátil. ¿Cómo lo evalúo?')">🩺 Dolor agudo</span>
+                <span class="ai-chip" onclick="sendQuickMsg('¿Cuáles son los pasos de una endodoncia?')">🦷 Endodoncia</span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-input-area">
+            <div class="ai-upload-prev" id="ai-upload-prev">
+              <span style="font-size:18px">🩻</span>
+              <div><div style="font-size:11px;font-weight:600;color:var(--purple)" id="ai-upload-name"></div><div style="font-size:10px;color:var(--text-soft)">Lista para análisis</div></div>
+              <button onclick="removeAIUpload()" style="margin-left:auto;background:none;border:none;color:var(--text-soft);cursor:pointer;font-size:13px">✕</button>
+            </div>
+            <div class="ai-input-wrap">
+              <textarea class="ai-textarea" id="ai-input" placeholder="Escribe tu consulta dental aquí..." rows="2" onkeydown="aiKey(event)" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+              <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+                <button class="ai-send" style="background:rgba(255,255,255,.1);color:var(--purple);border:1.5px solid var(--purple-mid)" title="Adjuntar imagen" onclick="document.getElementById('img-upload').click()">📎</button>
+                <button class="ai-send" id="ai-send-btn" onclick="aiSend()">➤</button>
+              </div>
+            </div>
+            <input type="file" id="img-upload" accept="image/*" onchange="aiFile(event)" style="display:none">
+            <div class="ai-hint">Modo: <b id="ai-hint-mode">Chat libre</b> · Enter para enviar · <span style="color:var(--purple);font-weight:600">Powered by Claude</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTARIO -->
+    <div id="page-inventario" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Inventario dental</div><div class="page-sub" id="inv-sub"></div></div>
+        <div class="topbar-right">
+          <button class="btn btn-danger btn-sm" onclick="filtrarCritico()">⚠️ Stock crítico</button>
+          <button class="btn btn-aqua" onclick="openNuevoProducto()">+ Agregar</button>
+        </div>
+      </div>
+      <div class="content">
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <div class="search-wrap"><input type="text" id="inv-search" placeholder="Buscar producto..." oninput="renderInv()"></div>
+          <select class="form-input" id="inv-estado-filter" onchange="renderInv()" style="width:auto;padding:9px 12px;font-size:12px">
+            <option value="">Todos</option><option value="critico">Stock bajo</option><option value="ok">Óptimo</option>
+          </select>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden"><table class="dtable"><thead><tr><th>Producto</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Vencimiento</th><th>Estado</th><th></th></tr></thead><tbody id="inv-body"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- FINANZAS / FACTURACIÓN -->
+    <div id="page-finanzas" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Facturación</div><div class="page-sub" id="fin-mes"></div></div>
+        <div class="topbar-right"><button class="btn btn-aqua" onclick="openNuevaFactura()">+ Nueva factura</button></div>
+      </div>
+      <div class="content">
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:18px" id="fin-stats"></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <div class="search-wrap"><input type="text" id="fin-search" placeholder="Buscar factura o paciente..." oninput="renderFacturas()"></div>
+          <select class="form-input" id="fin-estado-filter" onchange="renderFacturas()" style="width:auto;padding:9px 12px;font-size:12px">
+            <option value="">Todos</option><option value="pagada">Pagadas</option><option value="pendiente">Pendientes</option>
+          </select>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden"><table class="dtable"><thead><tr><th>Número</th><th>Paciente</th><th>Servicio</th><th>Total</th><th>Fecha</th><th>Estado</th><th></th></tr></thead><tbody id="fin-body"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- DOCTORES -->
+    <div id="page-doctores" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Nuestros Doctores</div><div class="page-sub">Equipo médico de Pura Sonrisa</div></div>
+        <div class="topbar-right">
+          <button class="btn" onclick="openBookingPublic()">🌐 Cita online general</button>
+        </div>
+      </div>
+      <div class="content">
+        <div style="background:linear-gradient(135deg,var(--aqua-light),var(--gold-light));border:1.5px solid var(--aqua-mid);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:22px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:22px">💡</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--navy)">¿Quieres agendar con un doctor específico?</div>
+            <div style="font-size:12px;color:var(--text-mid);margin-top:2px">Haz clic en la tarjeta del doctor y presiona "Agendar cita". Te abrirá el formulario pre-seleccionado con ese profesional.</div>
+          </div>
+        </div>
+        <div class="doctors-grid" id="doctors-list"></div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div id="page-whatsapp" class="page">
+      <div class="topbar">
+        <div><div class="page-title">WhatsApp — Recordatorios</div><div class="page-sub">Gestión de mensajes a pacientes</div></div>
+        <div class="topbar-right"><button class="btn btn-success" onclick="enviarRecordatoriosBulk()">📤 Enviar recordatorios de mañana</button></div>
+      </div>
+      <div class="content">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+          <div class="card">
+            <div class="card-title">⚙️ Configuración de API</div>
+            <div class="form-group"><label class="form-label">Twilio Account SID</label><input class="form-input" id="wa-sid" placeholder="ACxxxx..."></div>
+            <div class="form-group"><label class="form-label">Twilio Auth Token</label><input class="form-input" id="wa-token" type="password" placeholder="••••••••"></div>
+            <div class="form-group"><label class="form-label">Número WhatsApp</label><input class="form-input" id="wa-from" placeholder="+14155238886"></div>
+            <button class="btn btn-aqua" onclick="toast('Configuración guardada ✓')">💾 Guardar</button>
+            <div style="margin-top:12px;padding:10px;background:var(--info-light);border-radius:8px;font-size:11px;color:var(--info)">💡 <b>Modo demo activo.</b> Conecta Twilio para envío real.</div>
+          </div>
+          <div class="card"><div class="card-title">📅 Citas de mañana</div><div id="wa-citas-manana"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USUARIOS -->
+    <div id="page-usuarios" class="page">
+      <div class="topbar">
+        <div><div class="page-title">Gestión de usuarios</div><div class="page-sub" id="usr-sub"></div></div>
+        <div class="topbar-right"><button class="btn btn-aqua" onclick="openNuevoUsuario()">+ Nuevo usuario</button></div>
+      </div>
+      <div class="content" id="usuarios-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALES (igual que antes) -->
+<div class="modal-overlay" id="modal-cita" onclick="closeOvr(event,'modal-cita')">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva cita</div><div class="modal-sub">Complete los datos de la cita</div></div><button class="modal-close" onclick="closeModal('modal-cita')">✕</button></div>
+    <div class="steps"><div class="step active" id="cs1t">1. Paciente</div><div class="step" id="cs2t">2. Cita</div><div class="step" id="cs3t">3. Confirmar</div></div>
+    <div class="modal-body">
+      <div id="cws1" style="padding-top:10px">
+        <div class="form-row"><div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" id="c-nombre" placeholder="Nombre completo"></div><div class="form-group"><label class="form-label">Teléfono *</label><input class="form-input" id="c-tel" placeholder="+506 8888-0000"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Email</label><input class="form-input" id="c-email" type="email"></div><div class="form-group"><label class="form-label">Alergias</label><input class="form-input" id="c-alerg" placeholder="Ej: Penicilina, Ninguna"></div></div>
+      </div>
+      <div id="cws2" style="display:none;padding-top:10px">
+        <div class="form-row"><div class="form-group"><label class="form-label">Fecha *</label><input class="form-input" id="c-fecha" type="date"></div><div class="form-group"><label class="form-label">Hora *</label><input class="form-input" id="c-hora" type="time"></div></div>
+        <div class="form-group"><label class="form-label">Tipo de cita *</label><select class="form-input" id="c-tipo"><option value="">Seleccionar...</option><option>Limpieza dental</option><option>Ortodoncia</option><option>Extracción</option><option>Endodoncia</option><option>Blanqueamiento</option><option>Implante dental</option><option>Prótesis / Corona</option><option>Radiografía</option><option>Urgencia</option><option>Control / Revisión</option></select></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Dentista</label><select class="form-input" id="c-dentista"></select></div><div class="form-group"><label class="form-label">Prioridad</label><select class="form-input" id="c-prio"><option value="normal">Normal</option><option value="urgente">Urgente</option><option value="seguimiento">Seguimiento</option></select></div></div>
+        <div class="form-group"><label class="form-label">Notas</label><textarea class="form-input" id="c-notas" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+      <div id="cws3" style="display:none;padding-top:10px">
+        <div class="conf-box"><div class="conf-title">✅ Resumen de la cita</div><div class="conf-grid" id="c-conf"></div></div>
+        <div class="conf-note">📱 El paciente recibirá recordatorio por WhatsApp antes de su cita.</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" id="c-back" onclick="cBack()" style="display:none">← Atrás</button><button class="btn" onclick="closeModal('modal-cita')">Cancelar</button><button class="btn btn-aqua" id="c-next" onclick="cNext()">Siguiente →</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-det" onclick="closeOvr(event,'modal-det')">
+  <div class="modal" style="width:440px">
+    <div class="modal-header"><div class="modal-title">Detalle de cita</div><button class="modal-close" onclick="closeModal('modal-det')">✕</button></div>
+    <div class="modal-body" id="det-body" style="padding:16px 24px"></div>
+    <div class="modal-footer" id="det-foot"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-paciente" onclick="closeOvr(event,'modal-paciente')">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo expediente</div><div class="modal-sub">Registrar nuevo paciente</div></div><button class="modal-close" onclick="closeModal('modal-paciente')">✕</button></div>
+    <div class="steps"><div class="step active" id="pp1t">1. Datos</div><div class="step" id="pp2t">2. Historial médico</div><div class="step" id="pp3t">3. Confirmar</div></div>
+    <div class="modal-body">
+      <div id="pws1" style="padding-top:10px">
+        <div class="form-row"><div class="form-group"><label class="form-label">Nombre completo *</label><input class="form-input" id="pp-nombre" placeholder="Nombre y apellidos"></div><div class="form-group"><label class="form-label">Cédula</label><input class="form-input" id="pp-ced" placeholder="1-1234-5678"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Fecha nacimiento</label><input class="form-input" id="pp-nacimiento" type="date"></div><div class="form-group"><label class="form-label">Sexo</label><select class="form-input" id="pp-sexo"><option value="">Seleccionar...</option><option>Masculino</option><option>Femenino</option></select></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Teléfono *</label><input class="form-input" id="pp-tel" placeholder="+506 8888-0000"></div><div class="form-group"><label class="form-label">Email</label><input class="form-input" id="pp-email" type="email"></div></div>
+        <div class="form-group"><label class="form-label">Dirección</label><input class="form-input" id="pp-dir"></div>
+      </div>
+      <div id="pws2" style="display:none;padding-top:10px">
+        <div class="form-group"><label class="form-label">Motivo principal *</label><select class="form-input" id="pp-motivo"><option value="">Seleccionar...</option><option>Dolor dental</option><option>Limpieza de rutina</option><option>Ortodoncia</option><option>Implantes</option><option>Estética dental</option><option>Revisión general</option><option>Urgencia</option></select></div>
+        <div class="form-group"><label class="form-label">Alergias *</label><input class="form-input" id="pp-alerg" placeholder="Ej: Penicilina, Látex, Ninguna"></div>
+        <div class="form-group"><label class="form-label">Medicamentos actuales</label><input class="form-input" id="pp-meds" placeholder="Ej: Atenolol 50mg, Ninguno"></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">¿Presión alta?</label><select class="form-input" id="pp-hta"><option value="no">No</option><option value="si">Sí</option><option value="controlada">Controlada</option></select></div><div class="form-group"><label class="form-label">¿Diabetes?</label><select class="form-input" id="pp-dm"><option value="no">No</option><option value="tipo1">Tipo 1</option><option value="tipo2">Tipo 2</option></select></div></div>
+        <div class="form-group"><label class="form-label">Antecedentes dentales</label><textarea class="form-input" id="pp-antec" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+      <div id="pws3" style="display:none;padding-top:10px">
+        <div class="conf-box"><div class="conf-title">✅ Resumen del paciente</div><div class="conf-grid" id="pp-conf-personal" style="margin-bottom:12px"></div><div class="section-label">Historial médico</div><div class="conf-grid" id="pp-conf-medico"></div></div>
+        <div class="conf-note">🦷 El expediente quedará activo de inmediato.</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" id="pp-back" onclick="ppBack()" style="display:none">← Atrás</button><button class="btn" onclick="closeModal('modal-paciente')">Cancelar</button><button class="btn btn-aqua" id="pp-next" onclick="ppNext()">Siguiente →</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-edit-pac" onclick="closeOvr(event,'modal-edit-pac')">
+  <div class="modal" style="width:560px">
+    <div class="modal-header"><div><div class="modal-title">Editar expediente</div><div class="modal-sub" id="edit-pac-sub"></div></div><button class="modal-close" onclick="closeModal('modal-edit-pac')">✕</button></div>
+    <div class="modal-body" style="padding-top:10px">
+      <div class="form-row"><div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" id="ep-nombre"></div><div class="form-group"><label class="form-label">Teléfono *</label><input class="form-input" id="ep-tel"></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Email</label><input class="form-input" id="ep-email"></div><div class="form-group"><label class="form-label">Alergias</label><input class="form-input" id="ep-alerg"></div></div>
+      <div class="form-group"><label class="form-label">Estado</label><select class="form-input" id="ep-estado"><option>Activo</option><option>En tratamiento</option><option>Urgente</option><option>Nuevo</option><option>Inactivo</option></select></div>
+      <div class="form-group"><label class="form-label">Nota al historial</label><textarea class="form-input" id="ep-nota" rows="2" style="resize:vertical"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('modal-edit-pac')">Cancelar</button><button class="btn btn-aqua" onclick="guardarEditPaciente()">✅ Guardar</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-tratamiento" onclick="closeOvr(event,'modal-tratamiento')">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo plan de tratamiento</div></div><button class="modal-close" onclick="closeModal('modal-tratamiento')">✕</button></div>
+    <div class="steps"><div class="step active" id="tx1t">1. Paciente</div><div class="step" id="tx2t">2. Tratamiento</div><div class="step" id="tx3t">3. Confirmar</div></div>
+    <div class="modal-body">
+      <div id="txws1" style="padding-top:10px">
+        <div class="form-row"><div class="form-group"><label class="form-label">Paciente *</label><input class="form-input" id="tx-pac" placeholder="Nombre del paciente"></div><div class="form-group"><label class="form-label">Dentista</label><select class="form-input" id="tx-dent"></select></div></div>
+        <div class="form-group"><label class="form-label">Tipo *</label><select class="form-input" id="tx-tipo"><option value="">Seleccionar...</option><option>Ortodoncia completa</option><option>Implante dental</option><option>Endodoncia</option><option>Prótesis / Corona</option><option>Blanqueamiento</option><option>Periodoncia</option><option>Cirugía oral</option><option>Rehabilitación oral completa</option></select></div>
+        <div class="form-group"><label class="form-label">Diagnóstico *</label><textarea class="form-input" id="tx-diag" rows="3" style="resize:vertical"></textarea></div>
+      </div>
+      <div id="txws2" style="display:none;padding-top:10px">
+        <div class="form-row"><div class="form-group"><label class="form-label">Fecha inicio *</label><input class="form-input" id="tx-inicio" type="date"></div><div class="form-group"><label class="form-label">N° sesiones</label><input class="form-input" id="tx-sesiones" type="number" min="1" placeholder="Ej: 8"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Costo total (₡) *</label><input class="form-input" id="tx-costo" type="number" min="0"></div><div class="form-group"><label class="form-label">Forma de pago</label><select class="form-input" id="tx-pago"><option>Contado</option><option>Plan mensual</option><option>50% adelanto</option><option>Por sesión</option></select></div></div>
+        <div class="form-group"><label class="form-label">Materiales</label><input class="form-input" id="tx-mats"></div>
+      </div>
+      <div id="txws3" style="display:none;padding-top:10px">
+        <div class="conf-box"><div class="conf-title">✅ Resumen del plan</div><div class="conf-grid" id="tx-conf"></div></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" id="tx-back" onclick="txBack()" style="display:none">← Atrás</button><button class="btn" onclick="closeModal('modal-tratamiento')">Cancelar</button><button class="btn btn-aqua" id="tx-next" onclick="txNext()">Siguiente →</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-stock" onclick="closeOvr(event,'modal-stock')">
+  <div class="modal" style="width:380px">
+    <div class="modal-header"><div class="modal-title">Ajustar stock</div><button class="modal-close" onclick="closeModal('modal-stock')">✕</button></div>
+    <div class="modal-body" style="padding:16px 24px">
+      <div id="stock-prod-name" style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px"></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Cantidad</label><input class="form-input" id="stock-qty" type="number" min="0"></div><div class="form-group"><label class="form-label">Operación</label><select class="form-input" id="stock-op"><option value="set">Establecer</option><option value="add">Agregar</option><option value="sub">Restar</option></select></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('modal-stock')">Cancelar</button><button class="btn btn-aqua" onclick="guardarStock()">✅ Guardar</button></div>
+  </div>
+</div>
+
+<!-- MODAL NUEVA FACTURA -->
+<div class="modal-overlay" id="modal-factura" onclick="closeOvr(event,'modal-factura')">
+  <div class="modal" style="width:560px">
+    <div class="modal-header"><div><div class="modal-title">Nueva factura</div></div><button class="modal-close" onclick="closeModal('modal-factura')">✕</button></div>
+    <div class="steps"><div class="step active" id="ff1t">1. Paciente</div><div class="step" id="ff2t">2. Servicios</div><div class="step" id="ff3t">3. Confirmar</div></div>
+    <div class="modal-body">
+      <div id="ffws1" style="padding-top:10px">
+        <div class="form-row"><div class="form-group"><label class="form-label">Paciente *</label><input class="form-input" id="ff-cliente" placeholder="Nombre completo"></div><div class="form-group"><label class="form-label">Cédula</label><input class="form-input" id="ff-ced"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" id="ff-tel"></div><div class="form-group"><label class="form-label">Email</label><input class="form-input" id="ff-email" type="email"></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Fecha *</label><input class="form-input" id="ff-fecha" type="date"></div><div class="form-group"><label class="form-label">Método de pago *</label><select class="form-input" id="ff-pago"><option value="">Seleccionar...</option><option>Efectivo</option><option>Tarjeta de crédito</option><option>Tarjeta de débito</option><option>Sinpe Móvil</option><option>Transferencia</option></select></div></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">Dentista</label><select class="form-input" id="ff-dent"></select></div><div class="form-group"><label class="form-label">Estado</label><select class="form-input" id="ff-estado"><option value="pagada">Pagada</option><option value="pendiente">Pendiente</option></select></div></div>
+      </div>
+      <div id="ffws2" style="display:none;padding-top:10px">
+        <div id="ff-items-list"></div>
+        <button class="btn" onclick="addFfItem()" style="width:100%;justify-content:center;margin:8px 0;border-style:dashed;color:var(--aqua);border-color:var(--aqua-mid)">+ Agregar servicio</button>
+        <div style="background:#F7F9FC;border-radius:9px;padding:12px;border:1.5px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:var(--text-soft)">Subtotal</span><span id="ff-subtotal" style="font-weight:600">₡0</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:var(--text-soft)">IVA (13%)</span><span id="ff-iva" style="font-weight:600">₡0</span></div>
+          <div style="height:1px;background:var(--border);margin:7px 0"></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:700;color:var(--navy)">Total</span><span id="ff-total" style="font-weight:700;color:var(--aqua);font-family:'Playfair Display',serif;font-size:17px">₡0</span></div>
+        </div>
+      </div>
+      <div id="ffws3" style="display:none;padding-top:10px">
+        <div class="conf-box"><div class="conf-title">✅ Resumen de factura</div><div class="conf-grid" id="ff-conf-cliente" style="margin-bottom:12px"></div><div id="ff-conf-items" style="margin-bottom:10px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--white);border:1.5px solid var(--aqua-mid);border-radius:9px;padding:11px 14px"><span style="font-weight:700;font-size:13px">Total</span><span id="ff-conf-total" style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--aqua)"></span></div>
+        </div>
+        <div class="conf-note">🧾 La factura quedará registrada en el sistema.</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" id="ff-back" onclick="ffBack()" style="display:none">← Atrás</button><button class="btn" onclick="closeModal('modal-factura')">Cancelar</button><button class="btn btn-aqua" id="ff-next" onclick="ffNext()">Siguiente →</button></div>
+  </div>
+</div>
+
+<!-- MODAL DETALLE FACTURA -->
+<div class="modal-overlay" id="modal-fac-det" onclick="closeOvr(event,'modal-fac-det')">
+  <div class="modal" style="width:680px;max-height:96vh">
+    <div class="modal-header">
+      <div class="modal-title">Factura</div>
+      <div style="display:flex;gap:7px;align-items:center">
+        <button class="btn btn-gold btn-sm" onclick="imprimirFactura()">🖨 Imprimir / PDF</button>
+        <button class="modal-close" onclick="closeModal('modal-fac-det')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="fac-det-body" style="padding:16px 20px"></div>
+    <div class="modal-footer" id="fac-det-foot"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-recordatorio" onclick="closeOvr(event,'modal-recordatorio')">
+  <div class="modal" style="width:460px">
+    <div class="modal-header"><div><div class="modal-title">Nuevo recordatorio</div></div><button class="modal-close" onclick="closeModal('modal-recordatorio')">✕</button></div>
+    <div class="modal-body" style="padding-top:10px">
+      <div class="form-group"><label class="form-label">Título *</label><input class="form-input" id="rr-titulo" placeholder="Título del recordatorio"></div>
+      <div class="form-group"><label class="form-label">Mensaje</label><textarea class="form-input" id="rr-msg" rows="2" style="resize:vertical"></textarea></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Fecha</label><input class="form-input" id="rr-fecha" type="date"></div><div class="form-group"><label class="form-label">Prioridad</label><select class="form-input" id="rr-prio"><option value="pendiente">Pendiente</option><option value="atencion">Atención</option><option value="urgente">Urgente</option></select></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('modal-recordatorio')">Cancelar</button><button class="btn btn-aqua" onclick="guardarRecordatorio()">✅ Crear</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-usuario" onclick="closeOvr(event,'modal-usuario')">
+  <div class="modal" style="width:460px">
+    <div class="modal-header"><div><div class="modal-title">Nuevo usuario</div><div class="modal-sub" id="nu-limit-msg"></div></div><button class="modal-close" onclick="closeModal('modal-usuario')">✕</button></div>
+    <div class="modal-body" style="padding-top:10px">
+      <div class="form-row"><div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" id="nu-nombre"></div><div class="form-group"><label class="form-label">Rol *</label><select class="form-input" id="nu-rol"><option value="recepcionista">Recepcionista</option><option value="doctor">Doctor</option><option value="admin">Admin</option></select></div></div>
+      <div class="form-group"><label class="form-label">Email *</label><input class="form-input" id="nu-email" type="email"></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Contraseña *</label><input class="form-input" id="nu-pass" type="password"></div><div class="form-group"><label class="form-label">Especialidad</label><input class="form-input" id="nu-esp"></div></div>
+      <div class="form-group"><label class="form-label">Licencia</label><input class="form-input" id="nu-lic"></div>
+    </div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('modal-usuario')">Cancelar</button><button class="btn btn-aqua" onclick="guardarUsuario()">✅ Crear usuario</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-producto" onclick="closeOvr(event,'modal-producto')">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Agregar producto</div></div><button class="modal-close" onclick="closeModal('modal-producto')">✕</button></div>
+    <div class="modal-body" style="padding-top:10px">
+      <div class="form-row"><div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" id="ip-name"></div><div class="form-group"><label class="form-label">Categoría *</label><select class="form-input" id="ip-cat"><option value="">Seleccionar...</option><option>Anestésico local</option><option>Material de restauración</option><option>Instrumental</option><option>Medicamento</option><option>Material desechable</option><option>Equipo de protección</option><option>Ortodoncia</option><option>Endodoncia</option><option>Blanqueamiento</option></select></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Stock actual *</label><input class="form-input" id="ip-stock" type="number" min="0"></div><div class="form-group"><label class="form-label">Stock mínimo *</label><input class="form-input" id="ip-min" type="number" min="0"></div></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">Vencimiento</label><input class="form-input" id="ip-exp" type="date"></div><div class="form-group"><label class="form-label">Proveedor</label><input class="form-input" id="ip-proveedor"></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('modal-producto')">Cancelar</button><button class="btn btn-aqua" onclick="guardarProducto()">✅ Agregar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="t-icon"></span><span id="t-msg"></span></div>
+
+<script>
+// ═══════════════════════════════
+//  PURA SONRISA v5.0
+//  Con control de roles, facturación imprimible y doctores con WhatsApp
+// ═══════════════════════════════
+
+// ── DOTS ──
+(function(){
+  const c=document.getElementById('login-dots');
+  for(let i=0;i<15;i++){
+    const d=document.createElement('div');d.className='dot';
+    const s=Math.random()*18+6;
+    d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*14+7}s;animation-delay:${Math.random()*7}s`;
+    c.appendChild(d);
+  }
+})();
+
+// ── STORAGE ──
+const LS={
+  get(k){try{return JSON.parse(localStorage.getItem('ps_'+k)||'[]')}catch{return[]}},
+  set(k,v){localStorage.setItem('ps_'+k,JSON.stringify(v))},
+  nextId(k){const d=this.get(k);return d.length?Math.max(...d.map(x=>x.id||0))+1:1},
+  insert(k,obj){const d=this.get(k);obj.id=this.nextId(k);obj.created_at=new Date().toISOString();d.push(obj);this.set(k,d);return obj},
+  update(k,id,patch){const d=this.get(k);const i=d.findIndex(x=>x.id==id);if(i>=0){Object.assign(d[i],patch);this.set(k,d);return d[i]}return null},
+  del(k,id){this.set(k,this.get(k).filter(x=>x.id!=id))}
+};
+const DB=LS;
+
+// ── PERMISOS POR ROL ──
+// admin: todo
+// doctor: todo excepto usuarios
+// recepcionista: sin finanzas, sin usuarios
+const ROLE_PERMS = {
+  admin:         ['dashboard','agenda','pacientes','tratamientos','notificaciones','asistente','inventario','finanzas','doctores','whatsapp','usuarios'],
+  doctor:        ['dashboard','agenda','pacientes','tratamientos','notificaciones','asistente','inventario','finanzas','doctores','whatsapp'],
+  recepcionista: ['dashboard','agenda','pacientes','tratamientos','notificaciones','asistente','inventario','doctores','whatsapp']
+};
+
+function canAccess(page){
+  if(!currentUser) return false;
+  const perms = ROLE_PERMS[currentUser.rol] || ROLE_PERMS['recepcionista'];
+  return perms.includes(page);
+}
+
+// ── SEED ──
+function initData(){
+  if(DB.get('usuarios').length) return;
+  DB.insert('usuarios',{nombre:'Slater Sánchez',email:'slatersanchez2006@gmail.com',password:'Slater2006',rol:'admin',especialidad:'Odontología General',licencia:'LIC-001',activo:1,es_admin_principal:1,emoji:'👨‍⚕️',bio:'Director clínico con más de 15 años de experiencia en odontología general y estética dental.',horario:'Lun–Vie 8am–5pm'});
+  DB.insert('usuarios',{nombre:'Dr. Andrés Castro',email:'andres@clinica.cr',password:'doctor123',rol:'doctor',especialidad:'Ortodoncia',licencia:'LIC-002',activo:1,emoji:'🦷',bio:'Especialista en ortodoncia con experiencia en brackets metálicos, cerámicos y alineadores Invisalign.',horario:'Lun–Sáb 9am–6pm'});
+  DB.insert('usuarios',{nombre:'Recepcionista Demo',email:'recep@clinica.cr',password:'recep123',rol:'recepcionista',especialidad:'',licencia:'',activo:1,emoji:'',bio:'',horario:''});
+
+  const p1=DB.insert('pacientes',{nombre:'Juan Pérez',cedula:'1-0234-5678',fecha_nacimiento:'1984-03-15',sexo:'Masculino',telefono:'8811-2233',email:'juan@example.com',alergias:'Penicilina',medicamentos:'Ninguno',hta:'no',diabetes:'no',status:'Activo'});
+  const p2=DB.insert('pacientes',{nombre:'María Castro',cedula:'1-0345-6789',fecha_nacimiento:'1997-07-22',sexo:'Femenino',telefono:'8822-3344',email:'maria@example.com',alergias:'Ninguna',medicamentos:'Ninguno',hta:'no',diabetes:'no',status:'En tratamiento'});
+  const p3=DB.insert('pacientes',{nombre:'Carlos Vega',cedula:'1-0456-7890',fecha_nacimiento:'1971-01-10',sexo:'Masculino',telefono:'8833-4455',email:'',alergias:'Ninguna',medicamentos:'Atenolol 50mg',hta:'si',diabetes:'tipo2',status:'Urgente'});
+
+  const hoy=today();
+  DB.insert('citas',{paciente_id:p1.id,paciente_nombre:'Juan Pérez',paciente_tel:'8811-2233',fecha:hoy,hora:'09:00',tipo:'Limpieza dental',dentista_nombre:'Dr. Andrés Castro',prioridad:'normal',status:'pendiente',notas:''});
+  DB.insert('citas',{paciente_id:p2.id,paciente_nombre:'María Castro',paciente_tel:'8822-3344',fecha:hoy,hora:'10:30',tipo:'Ortodoncia',dentista_nombre:'Dr. Andrés Castro',prioridad:'seguimiento',status:'confirmada',notas:''});
+  DB.insert('citas',{paciente_id:p3.id,paciente_nombre:'Carlos Vega',paciente_tel:'8833-4455',fecha:hoy,hora:'14:00',tipo:'Urgencia',dentista_nombre:'Slater Sánchez',prioridad:'urgente',status:'pendiente',notas:'Dolor agudo'});
+
+  DB.insert('historial',{paciente_id:p1.id,fecha:hoy,tipo:'Limpieza dental',descripcion:'Limpieza profunda realizada.',color:'#1AAFB9'});
+  DB.insert('historial',{paciente_id:p2.id,fecha:hoy,tipo:'Control ortodoncia',descripcion:'Ajuste de brackets mes 8.',color:'#0D2B45'});
+  DB.insert('tratamientos',{paciente_id:p2.id,paciente_nombre:'María Castro',tipo:'Ortodoncia completa',inicio:'2025-01-15',sesiones_total:24,sesiones_actual:8,costo:850000,forma_pago:'Plan mensual',dentista_nombre:'Dr. Andrés Castro',diagnostico:'Maloclusión clase II',status:'activo'});
+  DB.insert('tratamientos',{paciente_id:p1.id,paciente_nombre:'Juan Pérez',tipo:'Endodoncia',inicio:'2025-03-01',sesiones_total:3,sesiones_actual:3,costo:180000,forma_pago:'Contado',dentista_nombre:'Slater Sánchez',diagnostico:'Lesión periapical 46',status:'completado'});
+  DB.insert('inventario',{nombre:'Lidocaína 2% c/epinefrina',categoria:'Anestésico local',stock:6,stock_minimo:20,unidad:'cartuchos',vencimiento:'2026-09-01',proveedor:'Dental Express'});
+  DB.insert('inventario',{nombre:'Composite Filtek Z350',categoria:'Material de restauración',stock:18,stock_minimo:5,unidad:'unidades',vencimiento:'2028-03-01',proveedor:'Dental Supply'});
+  DB.insert('inventario',{nombre:'Brackets metálicos MBT',categoria:'Ortodoncia',stock:12,stock_minimo:5,unidad:'kits',vencimiento:'',proveedor:'OrthoLine'});
+  DB.insert('inventario',{nombre:'Guantes de nitrilo M',categoria:'Equipo de protección',stock:3,stock_minimo:5,unidad:'cajas',vencimiento:'',proveedor:'Medico CR'});
+  DB.insert('inventario',{nombre:'Hilo de sutura 3-0',categoria:'Material desechable',stock:8,stock_minimo:10,unidad:'unidades',vencimiento:'2027-12-01',proveedor:'Medico CR'});
+  DB.insert('facturas',{numero:'FAC-0001',paciente_nombre:'Juan Pérez',paciente_cedula:'1-0234-5678',paciente_tel:'8811-2233',paciente_email:'juan@example.com',dentista_nombre:'Slater Sánchez',fecha:hoy,metodo_pago:'Sinpe Móvil',items:JSON.stringify([{desc:'Endodoncia',qty:1,price:180000}]),subtotal:180000,iva:23400,total:203400,estado:'pagada'});
+  DB.insert('facturas',{numero:'FAC-0002',paciente_nombre:'María Castro',paciente_cedula:'1-0345-6789',paciente_tel:'8822-3344',paciente_email:'maria@example.com',dentista_nombre:'Dr. Andrés Castro',fecha:hoy,metodo_pago:'Tarjeta',items:JSON.stringify([{desc:'Control ortodoncia',qty:1,price:35000}]),subtotal:35000,iva:4550,total:39550,estado:'pendiente'});
+  DB.insert('notificaciones',{titulo:'Bienvenido a Pura Sonrisa',mensaje:'Sistema listo.',tipo:'info',prioridad:'info',leida:0});
+  DB.insert('notificaciones',{titulo:'Stock bajo — Lidocaína',mensaje:'Solo 6 cartuchos. Mínimo: 20.',tipo:'inventario',prioridad:'urgente',leida:0});
+  DB.insert('notificaciones',{titulo:'Cita urgente — Carlos Vega',mensaje:'Urgencia agendada hoy 14:00.',tipo:'cita',prioridad:'atencion',leida:0});
+}
+
+// ── AUTH ──
+let currentUser=null;
+let bkDoctorNombre='';
+
+function loginKey(e){if(e.key==='Enter') doLogin();}
+
+function doLogin(){
+  const btn=document.getElementById('login-btn');
+  const email=document.getElementById('li-email').value.trim().toLowerCase();
+  const pass=document.getElementById('li-pass').value;
+  const errEl=document.getElementById('login-error');
+  errEl.style.display='none';
+  if(!email||!pass){errEl.textContent='Completa correo y contraseña';errEl.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Verificando...';
+  setTimeout(()=>{
+    const users=DB.get('usuarios');
+    const u=users.find(x=>x.email.toLowerCase()===email&&x.password===pass&&x.activo);
+    btn.disabled=false;btn.textContent='Iniciar sesión';
+    if(!u){errEl.textContent='Correo o contraseña incorrectos';errEl.style.display='block';document.getElementById('li-pass').value='';return;}
+    currentUser=u;
+    sessionStorage.setItem('ps_session',JSON.stringify({id:u.id,email:u.email}));
+    bootApp();
+  },400);
+}
+
+function bootApp(){
+  const u=currentUser;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  const av=(u.nombre||'U').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('sidebar-av').textContent=av;
+  document.getElementById('sidebar-name').textContent=u.nombre;
+  document.getElementById('sidebar-role').textContent=u.rol.charAt(0).toUpperCase()+u.rol.slice(1)+' · Cerrar sesión';
+
+  // Ocultar nav según rol
+  const isRecep = u.rol==='recepcionista';
+  document.querySelectorAll('.nav-gestion').forEach(el=>{
+    el.style.display=isRecep?'none':'';
+  });
+
+  loadDentistasSelects();
+  initApp();
+}
+
+function doLogout(){
+  if(!confirm('¿Cerrar sesión?'))return;
+  sessionStorage.removeItem('ps_session');
+  currentUser=null;
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('li-email').value='';
+  document.getElementById('li-pass').value='';
+  document.getElementById('login-error').style.display='none';
+}
+
+// Auto-login
+(function(){
+  initData();
+  const s=sessionStorage.getItem('ps_session');
+  if(s){try{const sess=JSON.parse(s);const found=DB.get('usuarios').find(x=>x.id===sess.id&&x.activo);if(found){currentUser=found;bootApp();}}catch(e){}}
+})();
+
+// ── UTILS ──
+function esc(t){if(!t)return '';return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function gv(id){return(document.getElementById(id)||{}).value||'';}
+function today(){return new Date().toISOString().split('T')[0];}
+function isToday(s){return s===today();}
+function addDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function fmtDate(d){return d instanceof Date?d.toISOString().split('T')[0]:d;}
+function getMonday(d){const r=new Date(d);const day=r.getDay();r.setDate(r.getDate()-day+(day===0?-6:1));return r;}
+function fmtDisp(s){if(!s)return '';const p=s.split('-');if(p.length<3)return s;const ms=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];return`${parseInt(p[2])} ${ms[parseInt(p[1])-1]} ${p[0]}`;}
+function avatarColor(i){const c=['#0D2B45','#1AAFB9','#C9A84C','#2E9E6B','#E05252','#2A6DB5','#7C5CBF'];return c[i%c.length];}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeOvr(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+function toast(msg,icon='✅'){const t=document.getElementById('toast');document.getElementById('t-msg').textContent=msg;document.getElementById('t-icon').textContent=icon+'  ';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
+function confItem(k,v){return`<div><div class="conf-item-label">${k}</div><div class="conf-item-val">${v||'—'}</div></div>`;}
+function citaColor(t){const m={'Limpieza dental':'ev-aqua','Ortodoncia':'ev-navy','Extracción':'ev-danger','Endodoncia':'ev-gold','Blanqueamiento':'ev-success','Urgencia':'ev-danger','Control / Revisión':'ev-aqua','Radiografía':'ev-navy'};return m[t]||'ev-aqua';}
+function statPill(s){const m={pendiente:'<span class="pill p-pending">Pendiente</span>',completada:'<span class="pill p-done">Completada</span>',cancelada:'<span class="pill p-cancel">Cancelada</span>',confirmada:'<span class="pill p-info">Confirmada</span>'};return m[s]||`<span class="pill p-info">${s}</span>`;}
+function prioPill(p){if(p==='urgente')return'<span class="pill p-urgent">Urgente</span>';if(p==='seguimiento')return'<span class="pill p-gold">Seguimiento</span>';return'<span class="pill p-done">Normal</span>';}
+function fmt(n){return'₡'+(Math.round(n)||0).toLocaleString('es-CR');}
+
+// ── STATE ──
+let wkStart=getMonday(new Date());
+let curFilter='todas',curView='semana';
+let cStep=1,ppStep=1,txStep=1,ffStep=1;
+let stockEditId=null,editPacId=null;
+let ffItems=[],txFilter='activo';
+let aiMode='libre',aiThinking=false,aiUploadFile=null,aiUploadB64=null;
+let bkHoraSeleccionada='';
+let aiConversationHistory=[];
+let _currentFacData=null;
+
+function initApp(){
+  const now=new Date();
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const days=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const d=document.getElementById('dash-date');
+  if(d)d.textContent=`${days[now.getDay()]}, ${now.getDate()} de ${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('fin-mes').textContent=months[now.getMonth()]+' '+now.getFullYear();
+  renderDash();
+}
+
+function toggleSidebar(){const sb=document.getElementById('sidebar');const btn=document.getElementById('sidebar-toggle');sb.classList.toggle('collapsed');btn.textContent=sb.classList.contains('collapsed')?'▶':'◀';}
+
+function showPage(id,el){
+  // Verificar acceso
+  if(!canAccess(id)){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    // Mostrar acceso denegado en la primera página permitida
+    const page = document.getElementById('page-dashboard');
+    if(page){
+      page.classList.add('active');
+      const content = page.querySelector('.content');
+      if(content) content.innerHTML = `<div class="access-denied"><div class="icon">🔒</div><h3>Acceso restringido</h3><p>Tu rol de <b>${currentUser?.rol}</b> no tiene permiso para acceder a esta sección.</p></div>`;
+    }
+    toast('No tienes permiso para acceder a esta sección','🔒');
+    return;
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  if(el)el.classList.add('active');
+  const loads={dashboard:renderDash,agenda:renderAgenda,pacientes:renderPacientes,tratamientos:renderTratamientos,notificaciones:renderNotifs,inventario:renderInv,finanzas:renderFacturas,doctores:renderDoctores,whatsapp:renderWhatsApp,usuarios:renderUsuarios};
+  if(loads[id])loads[id]();
+}
+
+function loadDentistasSelects(){
+  const users=DB.get('usuarios').filter(u=>u.rol==='doctor'||u.rol==='admin');
+  ['c-dentista','tx-dent','ff-dent'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=users.map(d=>`<option value="${d.id}" data-nombre="${d.nombre}">${d.nombre}</option>`).join('');});
+}
+
+// ── DASHBOARD ──
+function renderDash(){
+  const hoy=today();
+  const citas=DB.get('citas'),inv=DB.get('inventario'),txs=DB.get('tratamientos'),facts=DB.get('facturas'),notifs=DB.get('notificaciones');
+  const citasHoy=citas.filter(c=>c.fecha===hoy&&c.status!=='cancelada');
+  const stockCritico=inv.filter(i=>i.stock<=i.stock_minimo).length;
+  const tratActivos=txs.filter(t=>t.status==='activo').length;
+  const ingresosMes=facts.filter(f=>f.estado==='pagada'&&(f.fecha||'').startsWith(hoy.substring(0,7))).reduce((s,f)=>s+(f.total||0),0);
+  const factPend=facts.filter(f=>f.estado==='pendiente').length;
+  const unread=notifs.filter(n=>!n.leida).length;
+  const b=document.getElementById('badge-notif');b.textContent=unread||'';b.style.display=unread?'':'none';
+
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-card" onclick="showPage('agenda',document.querySelectorAll('.nav-item')[1])"><div class="stat-icon" style="background:var(--aqua-light)">📅</div><div class="stat-label">Citas hoy</div><div class="stat-value">${citasHoy.length}</div><div class="stat-sub">${citasHoy.filter(c=>c.status==='pendiente').length} pendientes</div></div>
+    <div class="stat-card" onclick="showPage('tratamientos',document.querySelectorAll('.nav-item')[4])"><div class="stat-icon" style="background:#E8EDF5">🦷</div><div class="stat-label">Tratamientos activos</div><div class="stat-value">${tratActivos}</div><div class="stat-sub">En curso</div></div>
+    <div class="stat-card" onclick="showPage('inventario',document.querySelectorAll('.nav-item')[7])"><div class="stat-icon" style="background:var(--danger-light)">⚠️</div><div class="stat-label">Stock crítico</div><div class="stat-value">${stockCritico}</div><div class="stat-sub">Bajo mínimo</div></div>
+    ${canAccess('finanzas')?`<div class="stat-card"><div class="stat-icon" style="background:var(--gold-light)">💵</div><div class="stat-label">Ingresos del mes</div><div class="stat-value">₡${Math.round(ingresosMes/1000)}K</div><div class="stat-sub">${factPend} facturas pendientes</div></div>`:`<div class="stat-card"><div class="stat-icon" style="background:var(--purple-light)">👥</div><div class="stat-label">Pacientes activos</div><div class="stat-value">${DB.get('pacientes').filter(p=>p.status!=='Inactivo').length}</div><div class="stat-sub">En el sistema</div></div>`}`;
+
+  const ea=document.getElementById('dash-appts');
+  if(!citasHoy.length){ea.innerHTML=`<div class="empty-state"><div class="es-icon">📅</div><div class="es-text">Sin citas para hoy.</div></div>`;}
+  else ea.innerHTML=citasHoy.sort((a,b)=>a.hora.localeCompare(b.hora)).map(a=>`<div class="appt-row" onclick="openDetCita(${a.id})"><div class="tooth-av" style="background:var(--aqua-light)">🦷</div><div style="flex:1"><div style="font-size:13px;font-weight:600">${a.paciente_nombre}</div><div style="font-size:11px;color:var(--text-soft)">${a.tipo} · ${(a.dentista_nombre||'').split(' ').slice(-1)}</div></div><div style="text-align:right"><div style="font-size:13px;font-weight:700;font-family:'Playfair Display',serif">${a.hora}</div><div style="margin-top:3px">${statPill(a.status)}</div></div></div>`).join('');
+
+  document.getElementById('dash-alerts').innerHTML=`
+    ${stockCritico?`<div class="alert-item al-danger"><span style="font-size:15px">💊</span><div><div class="alert-title" style="color:var(--danger)">${stockCritico} productos con stock crítico</div><div class="alert-sub" style="color:#c04040">Requieren reposición urgente</div></div></div>`:''}
+    <div class="alert-item al-gold"><span style="font-size:15px">📋</span><div><div class="alert-title" style="color:var(--gold)">${tratActivos} tratamientos activos</div><div class="alert-sub" style="color:#8A6A1A">Requieren seguimiento</div></div></div>
+    <div class="alert-item al-purple" onclick="showPage('asistente',document.querySelector('.ai-nav'))"><span style="font-size:15px">🤖</span><div><div class="alert-title" style="color:var(--purple)">IA disponible para consultas</div><div class="alert-sub" style="color:#6A4DAD">Chat dental con Claude →</div></div></div>
+    <div class="alert-item al-aqua" onclick="openBookingPublic()"><span style="font-size:15px">🌐</span><div><div class="alert-title" style="color:var(--aqua)">Citas online activas</div><div class="alert-sub" style="color:#0A7A82">Comparte con tus pacientes →</div></div></div>`;
+}
+
+// ── AGENDA ──
+function setFilter(f,btn){curFilter=f;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAgenda();}
+function setView(v){curView=v;document.getElementById('tab-sem').classList.toggle('active',v==='semana');document.getElementById('tab-lst').classList.toggle('active',v==='lista');renderAgenda();}
+function prevWeek(){wkStart=addDays(wkStart,-7);renderAgenda();}
+function nextWeek(){wkStart=addDays(wkStart,7);renderAgenda();}
+function goToday(){wkStart=getMonday(new Date());renderAgenda();}
+
+function renderAgenda(){
+  const days=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  const ms=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const end=addDays(wkStart,6);
+  document.getElementById('agenda-lbl').textContent=`${wkStart.getDate()} ${ms[wkStart.getMonth()]} – ${end.getDate()} ${ms[end.getMonth()]} ${end.getFullYear()}`;
+  const allCitas=DB.get('citas');
+  const filt=allCitas.filter(a=>{
+    const d=new Date(a.fecha+'T12:00:00');
+    return d>=new Date(fmtDate(wkStart)+'T00:00:00')&&d<=new Date(fmtDate(end)+'T23:59:59')&&(curFilter==='todas'||a.tipo===curFilter)&&a.status!=='cancelada';
+  });
+  const cont=document.getElementById('agenda-view');
+  if(curView==='lista'){renderListCitas(cont,filt);return;}
+  const hours=['07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+  let h=`<div class="week-grid"><div style="background:#F7F9FC;border-bottom:1.5px solid var(--border);border-right:1.5px solid var(--border)"></div>`;
+  for(let i=0;i<7;i++){const d=addDays(wkStart,i);const isT=fmtDate(d)===today();h+=`<div class="day-header"><div class="day-name">${days[i]}</div>${isT?`<div class="today-circle">${d.getDate()}</div>`:`<div class="day-num">${d.getDate()}</div>`}</div>`;}
+  for(const hr of hours){
+    h+=`<div class="time-col">${hr}</div>`;
+    for(let i=0;i<7;i++){const ds=fmtDate(addDays(wkStart,i));const da=filt.filter(a=>a.fecha===ds&&a.hora===hr);h+=`<div class="cal-cell" onclick="quickAdd('${ds}','${hr}')">${da.map(a=>`<div class="cal-ev ${citaColor(a.tipo)}" onclick="event.stopPropagation();openDetCita(${a.id})">🦷 ${(a.paciente_nombre||'').split(' ')[0]}</div>`).join('')}</div>`;}
+  }
+  h+='</div>';cont.innerHTML=h;
+}
+
+function renderListCitas(cont,filt){
+  if(!filt.length){cont.innerHTML=`<div class="empty-state"><div class="es-icon">📅</div><div class="es-text">No hay citas.</div></div>`;return;}
+  const s=[...filt].sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.hora.localeCompare(b.hora));
+  cont.innerHTML=`<div class="card" style="padding:0;overflow:hidden"><table class="dtable"><thead><tr><th>Paciente</th><th>Fecha</th><th>Hora</th><th>Tipo</th><th>Dentista</th><th>Estado</th><th></th></tr></thead><tbody>
+  ${s.map(a=>`<tr style="${isToday(a.fecha)?'background:var(--aqua-light)':''}"><td><b>${a.paciente_nombre}</b><br><span style="font-size:10px;color:var(--text-soft)">${a.paciente_tel||''}</span></td><td>${isToday(a.fecha)?'<b style="color:var(--aqua)">Hoy</b>':fmtDisp(a.fecha)}</td><td><b>${a.hora}</b></td><td>${a.tipo}</td><td style="font-size:11px">${a.dentista_nombre||''}</td><td>${statPill(a.status)}</td><td><button class="btn btn-sm" onclick="openDetCita(${a.id})">Ver</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function quickAdd(fecha,hora){openNuevaCita();setTimeout(()=>{document.getElementById('c-fecha').value=fecha;document.getElementById('c-hora').value=hora;},80);}
+
+// ── PACIENTES ──
+function renderPacientes(){
+  const q=(gv('psearch')||'').toLowerCase();
+  let pacs=DB.get('pacientes');
+  if(q)pacs=pacs.filter(p=>(p.nombre||'').toLowerCase().includes(q)||(p.cedula||'').includes(q)||(p.telefono||'').includes(q));
+  pacs.sort((a,b)=>(a.nombre||'').localeCompare(b.nombre||''));
+  document.getElementById('pac-sub').textContent=`${pacs.length} pacientes`;
+  const scMap={Activo:'p-done','En tratamiento':'p-gold',Urgente:'p-urgent',Nuevo:'p-info',Inactivo:'p-cancel'};
+  document.getElementById('plist').innerHTML=pacs.length?pacs.map((p,i)=>`
+    <div class="pat-card" onclick="verExpediente(${p.id})">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px">
+        <div class="pat-av" style="background:${avatarColor(i)}">${(p.nombre||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--navy)">${p.nombre}</div><div style="font-size:11px;color:var(--text-soft)">${p.sexo||''}</div></div>
+      </div>
+      <div class="pat-info-row"><span>Teléfono</span><span>${p.telefono}</span></div>
+      <div class="pat-info-row"><span>Alergias</span><span style="${p.alergias!=='Ninguna'?'color:var(--danger)':''}">${p.alergias}</span></div>
+      <div style="margin-top:7px"><span class="pill ${scMap[p.status]||'p-info'}">${p.status}</span></div>
+    </div>`).join(''):`<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">👤</div><div class="es-text">No se encontraron pacientes.</div></div>`;
+}
+
+function verExpediente(id){
+  const p=DB.get('pacientes').find(x=>x.id==id);if(!p)return;
+  const historial=DB.get('historial').filter(h=>h.paciente_id==id).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+  const tratamientos=DB.get('tratamientos').filter(t=>t.paciente_id==id);
+  document.getElementById('rpanel').innerHTML=`
+    <div class="odonto" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--navy)">Expediente — ${p.nombre}</div>
+        <div style="display:flex;gap:7px">
+          <button class="btn btn-sm" onclick="abrirEditPaciente(${p.id})">✏️ Editar</button>
+          <button class="btn btn-sm btn-aqua" onclick="openNuevaCita();setTimeout(()=>{document.getElementById('c-nombre').value='${(p.nombre||'').replace(/'/g,"\\'")}';document.getElementById('c-tel').value='${p.telefono}';},80)">+ Cita</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px">
+        <div style="background:#F7F9FC;border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:10px;color:var(--text-soft);text-transform:uppercase;font-weight:700">Alergias</div><div style="font-size:12px;font-weight:700;margin-top:2px;color:${p.alergias!=='Ninguna'?'var(--danger)':'var(--text)'}">${p.alergias}</div></div>
+        <div style="background:#F7F9FC;border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:10px;color:var(--text-soft);text-transform:uppercase;font-weight:700">Teléfono</div><div style="font-size:12px;font-weight:700;margin-top:2px">${p.telefono}</div></div>
+        <div style="background:var(--success-light);border-radius:8px;padding:10px;border:1px solid #a8dfc7"><div style="font-size:10px;color:var(--success);text-transform:uppercase;font-weight:700">Estado</div><div style="font-size:12px;font-weight:700;color:var(--success);margin-top:2px">${p.status}</div></div>
+        <div style="background:var(--gold-light);border-radius:8px;padding:10px;border:1px solid var(--gold-mid)"><div style="font-size:10px;color:var(--gold);text-transform:uppercase;font-weight:700">Visitas</div><div style="font-size:12px;font-weight:700;color:var(--gold);margin-top:2px">${historial.length}</div></div>
+      </div>
+      ${tratamientos.filter(t=>t.status==='activo').length?'<div class="section-label">Tratamientos activos</div>'+tratamientos.filter(t=>t.status==='activo').map(t=>'<div style="background:var(--aqua-light);border-radius:7px;padding:9px 11px;margin-bottom:7px;border:1px solid var(--aqua-mid)"><div style="font-size:12px;font-weight:600">'+t.tipo+'</div><div style="font-size:11px;color:var(--text-soft);margin-top:1px">Sesión '+t.sesiones_actual+'/'+t.sesiones_total+' · '+(t.dentista_nombre||'')+'</div></div>').join(''):''}
+      <div style="font-size:10px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--border)">Historial</div>
+      ${historial.length?historial.map((h,i,arr)=>`<div class="tl" style="${i===arr.length-1?'margin-bottom:0':''}"><div style="display:flex;flex-direction:column;align-items:center;margin-right:0"><div class="tl-dot" style="background:${h.color||'#1AAFB9'}"></div>${i<arr.length-1?'<div class="tl-line"></div>':''}</div><div style="padding-bottom:8px"><div style="font-size:10px;color:var(--text-soft)">${fmtDisp((h.fecha||'').split('T')[0])}</div><div style="font-size:12px;font-weight:700">${h.tipo}</div><div style="font-size:11px;color:var(--text-mid)">${h.descripcion||''}</div></div></div>`).join(''):`<div style="font-size:12px;color:var(--text-soft);padding:8px">Sin historial.</div>`}
+    </div>`;
+}
+
+function abrirEditPaciente(id){
+  editPacId=id;
+  const p=DB.get('pacientes').find(x=>x.id==id);if(!p)return;
+  document.getElementById('edit-pac-sub').textContent='Editando: '+p.nombre;
+  ['ep-nombre','ep-tel','ep-email','ep-alerg'].forEach((f,i)=>document.getElementById(f).value=[p.nombre,p.telefono,p.email,p.alergias][i]||'');
+  document.getElementById('ep-estado').value=p.status||'Activo';
+  document.getElementById('ep-nota').value='';
+  document.getElementById('modal-edit-pac').classList.add('open');
+}
+function guardarEditPaciente(){
+  const nota=gv('ep-nota');
+  DB.update('pacientes',editPacId,{nombre:gv('ep-nombre'),telefono:gv('ep-tel'),email:gv('ep-email'),alergias:gv('ep-alerg'),status:gv('ep-estado')});
+  if(nota.trim())DB.insert('historial',{paciente_id:editPacId,fecha:today(),tipo:'Actualización',descripcion:nota,color:'#0D2B45'});
+  closeModal('modal-edit-pac');toast('Expediente actualizado ✓');renderPacientes();verExpediente(editPacId);
+}
+
+// ── TRATAMIENTOS ──
+function setTxFilter(f,el){txFilter=f;document.querySelectorAll('#page-tratamientos .vt').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderTratamientos();}
+function renderTratamientos(){
+  let txs=DB.get('tratamientos');
+  if(txFilter!=='todos')txs=txs.filter(t=>t.status===txFilter);
+  txs.sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+  if(!txs.length){document.getElementById('tx-body').innerHTML=`<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-soft)">No hay tratamientos.</td></tr>`;return;}
+  document.getElementById('tx-body').innerHTML=txs.map(t=>{
+    const pct=Math.round((t.sesiones_actual||0)/(t.sesiones_total||1)*100);
+    const col=t.status==='completado'?'var(--success)':pct>60?'var(--aqua)':'var(--warn)';
+    return`<tr><td><b>${t.paciente_nombre}</b><br><span style="font-size:10px;color:var(--text-soft)">${t.dentista_nombre||''}</span></td><td>${t.tipo}</td><td>${t.inicio||''}</td><td>Ses. ${t.sesiones_actual||0}/${t.sesiones_total||1}</td>
+    <td><div>${pct}%</div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div></td>
+    <td>₡${(t.costo||0).toLocaleString('es-CR')}</td>
+    <td>${t.status==='completado'?'<span class="pill p-done">Completado</span>':'<span class="pill p-info">Activo</span>'}</td>
+    <td style="white-space:nowrap">${t.status==='activo'?`<button class="btn btn-sm btn-success" onclick="avanzarSesion(${t.id})">+Sesión</button>`:''}`;
+  }).join('');
+}
+function avanzarSesion(id){
+  const tx=DB.get('tratamientos').find(x=>x.id==id);if(!tx)return;
+  const nueva=Math.min((tx.sesiones_actual||0)+1,tx.sesiones_total||1);
+  const nuevoStatus=nueva>=(tx.sesiones_total||1)?'completado':'activo';
+  DB.update('tratamientos',id,{sesiones_actual:nueva,status:nuevoStatus});
+  if(tx.paciente_id)DB.insert('historial',{paciente_id:tx.paciente_id,fecha:today(),tipo:tx.tipo,descripcion:`Sesión ${nueva}/${tx.sesiones_total} completada.`,color:nuevoStatus==='completado'?'#2E9E6B':'#1AAFB9'});
+  if(nuevoStatus==='completado')toast('¡Tratamiento completado! ✅');else toast(`Sesión ${nueva} registrada ✓`);
+  renderTratamientos();
+}
+
+// ── NOTIFICACIONES ──
+function renderNotifs(){
+  const notifs=DB.get('notificaciones').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+  const unread=notifs.filter(n=>!n.leida).length;
+  document.getElementById('notif-lbl').textContent=unread?`${unread} sin leer`:'Todas leídas';
+  const b=document.getElementById('badge-notif');b.textContent=unread||'';b.style.display=unread?'':'none';
+  if(!notifs.length){document.getElementById('notif-cnt').innerHTML=`<div class="empty-state"><div class="es-icon">🔔</div><div class="es-text">Sin notificaciones</div></div>`;return;}
+  const prioPill2={urgente:'p-urgent',atencion:'p-pending',pendiente:'p-gold',info:'p-info'};
+  const icons={cita:'🦷',inventario:'📦',cita_online:'🌐',info:'💬'};
+  document.getElementById('notif-cnt').innerHTML=notifs.map(n=>`
+    <div class="notif-card ${!n.leida?'unread':''}" style="${n.leida?'opacity:.65':''}">
+      <div class="notif-icon" style="background:${!n.leida?'var(--aqua-light)':'#F5F6FA'}">${icons[n.tipo]||'🔔'}</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--navy)">${n.titulo}</div><div style="font-size:11px;color:var(--text-mid);margin-top:3px">${n.mensaje||''}</div><div style="font-size:10px;color:var(--text-soft);margin-top:5px">${(n.created_at||'').split('T')[0]}</div></div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+        <span class="pill ${prioPill2[n.prioridad]||'p-info'}">${n.prioridad}</span>
+        ${!n.leida?`<button class="btn btn-sm" onclick="marcarLeida(${n.id})">✓ Leer</button>`:''}
+      </div>
+    </div>`).join('');
+}
+function marcarLeida(id){DB.update('notificaciones',id,{leida:1});renderNotifs();}
+function marcarTodasLeidas(){const n=DB.get('notificaciones');n.forEach(x=>x.leida=1);DB.set('notificaciones',n);toast('Todas marcadas como leídas');renderNotifs();}
+
+// ── INVENTARIO ──
+function renderInv(){
+  const q=(gv('inv-search')||'').toLowerCase();
+  const estado=gv('inv-estado-filter');
+  let inv=DB.get('inventario');
+  if(q)inv=inv.filter(i=>(i.nombre||'').toLowerCase().includes(q)||(i.categoria||'').toLowerCase().includes(q));
+  if(estado==='critico')inv=inv.filter(i=>i.stock<=i.stock_minimo);
+  else if(estado==='ok')inv=inv.filter(i=>i.stock>=i.stock_minimo*1.5);
+  document.getElementById('inv-sub').textContent=`${inv.length} productos`;
+  if(!inv.length){document.getElementById('inv-body').innerHTML=`<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--text-soft)">Sin resultados.</td></tr>`;return;}
+  document.getElementById('inv-body').innerHTML=inv.map(i=>{
+    const bad=i.stock<=i.stock_minimo;const ok=i.stock>=i.stock_minimo*1.5;
+    const pill=bad?'<span class="pill p-urgent">Crítico</span>':ok?'<span class="pill p-done">Óptimo</span>':'<span class="pill p-pending">Normal</span>';
+    const pct=Math.min(100,i.stock_minimo>0?Math.round(i.stock/i.stock_minimo*50):100);
+    const col=bad?'#E05252':ok?'#2E9E6B':'#E88B2B';
+    return`<tr><td><div style="font-weight:700">${i.nombre}</div></td><td>${i.categoria}</td>
+    <td><div>${i.stock} ${i.unidad}</div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div></td>
+    <td>${i.stock_minimo}</td><td>${i.vencimiento?fmtDisp(i.vencimiento):'—'}</td><td>${pill}</td>
+    <td><button class="btn btn-sm" onclick="openAjustarStock(${i.id},'${(i.nombre||'').replace(/'/g,"\\'")}')">📦 Ajustar</button></td></tr>`;
+  }).join('');
+}
+function filtrarCritico(){document.getElementById('inv-estado-filter').value='critico';renderInv();toast('Mostrando stock crítico ⚠️','⚠️');}
+function openAjustarStock(id,nombre){stockEditId=id;document.getElementById('stock-prod-name').textContent=nombre;document.getElementById('stock-qty').value='';document.getElementById('stock-op').value='set';document.getElementById('modal-stock').classList.add('open');}
+function guardarStock(){
+  const op=gv('stock-op'),qty=parseInt(gv('stock-qty'))||0;
+  const inv=DB.get('inventario');const i=inv.findIndex(x=>x.id==stockEditId);if(i<0)return;
+  if(op==='set')inv[i].stock=qty;else if(op==='add')inv[i].stock+=qty;else if(op==='sub')inv[i].stock=Math.max(0,inv[i].stock-qty);
+  DB.set('inventario',inv);
+  closeModal('modal-stock');toast('Stock actualizado ✓');renderInv();
+}
+
+// ── FACTURAS ──
+function renderFacturas(){
+  if(!canAccess('finanzas')){document.getElementById('fin-body').innerHTML='';return;}
+  const q=(gv('fin-search')||'').toLowerCase();
+  const estado=gv('fin-estado-filter');
+  let data=DB.get('facturas');
+  if(q)data=data.filter(f=>(f.numero||'').toLowerCase().includes(q)||(f.paciente_nombre||'').toLowerCase().includes(q));
+  if(estado)data=data.filter(f=>f.estado===estado);
+  data.sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+  const total=data.filter(f=>f.estado==='pagada').reduce((s,f)=>s+(f.total||0),0);
+  const pend=data.filter(f=>f.estado==='pendiente').length;
+  const pagadas=data.filter(f=>f.estado==='pagada').length;
+  document.getElementById('fin-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-icon" style="background:var(--gold-light)">💵</div><div class="stat-label">Ingresos cobrados</div><div class="stat-value">₡${Math.round(total/1000)}K</div><div class="stat-sub">Este filtro</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:#E8EDF5">🧾</div><div class="stat-label">Facturas</div><div class="stat-value">${data.length}</div><div class="stat-sub">${pend} pendientes</div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:var(--aqua-light)">📊</div><div class="stat-label">Ticket promedio</div><div class="stat-value">${pagadas?'₡'+Math.round(total/pagadas/1000)+'K':'—'}</div><div class="stat-sub">Por consulta pagada</div></div>`;
+  if(!data.length){document.getElementById('fin-body').innerHTML=`<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--text-soft)">No hay facturas.</td></tr>`;window._facturasData=[];return;}
+  window._facturasData=data;
+  const facPill={pagada:'<span class="pill p-done">Pagado</span>',pendiente:'<span class="pill p-pending">Pendiente</span>'};
+  document.getElementById('fin-body').innerHTML=data.map((f,i)=>{
+    let items=[];try{items=JSON.parse(f.items||'[]');}catch{}
+    return`<tr><td><b>${f.numero}</b></td><td>${f.paciente_nombre}</td>
+    <td style="font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${items.map(x=>x.desc).join(', ').substring(0,40)||'—'}</td>
+    <td><b>₡${(f.total||0).toLocaleString('es-CR')}</b></td><td>${fmtDisp(f.fecha)}</td>
+    <td>${facPill[f.estado]||f.estado}</td>
+    <td style="white-space:nowrap">
+      <button class="btn btn-sm" onclick="verFactura(${i})" style="margin-right:4px">🧾 Ver</button>
+      ${f.estado==='pendiente'?`<button class="btn btn-sm btn-success" onclick="cobrarFactura(${f.id})">✓ Cobrar</button>`:''}
+    </td></tr>`;
+  }).join('');
+}
+
+// ── VER FACTURA IMPRIMIBLE ──
+function verFactura(i){
+  const f=window._facturasData[i];if(!f)return;
+  _currentFacData=f;
+  let items=[];try{items=JSON.parse(f.items||'[]');}catch{}
+  const sub=f.subtotal||0,iva=f.iva||0,total=f.total||0;
+  const stampClass=f.estado==='pagada'?'stamp-pagada':'fac-stamp pend';
+  const stampText=f.estado==='pagada'?'✓<br>PAGADA':'⏳<br>PENDIENTE';
+
+  const html=`
+  <div class="fac-doc" id="fac-imprimible">
+    <div class="fac-band">
+      <div class="fac-band-inner">
+        <div>
+          <div style="display:flex;align-items:center;gap:11px">
+            <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--aqua),#0E8F99);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">🦷</div>
+            <div>
+              <div class="fac-clinic-name">Pura Sonrisa</div>
+              <div class="fac-clinic-sub">Clínica Dental · Costa Rica</div>
+            </div>
+          </div>
+          <div class="fac-clinic-info">San José, Costa Rica · +506 2222-3333 · citas@purasonrisa.cr<br>Cédula Jurídica: 3-101-XXXXXX</div>
+        </div>
+        <div class="fac-type-badge">
+          <div style="font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.14em;margin-bottom:3px">DOCUMENTO</div>
+          <div class="fac-type-name">FACTURA</div>
+          <div class="fac-num">${f.numero}</div>
+          <div class="fac-date">${fmtDisp(f.fecha)}</div>
+        </div>
+      </div>
+      <div class="fac-stamp ${stampClass}" style="position:absolute;top:28px;right:28px">${stampText}</div>
+    </div>
+    <div style="height:3px;background:linear-gradient(90deg,var(--gold),#e8bb55,var(--gold))"></div>
+    <div class="fac-body">
+      <div class="fac-meta-row">
+        <div class="fac-meta-box">
+          <div class="fac-meta-title">👤 Paciente</div>
+          <div class="fac-meta-name">${f.paciente_nombre}</div>
+          ${f.paciente_cedula?`<div class="fac-meta-line">🪪 ${f.paciente_cedula}</div>`:''}
+          ${f.paciente_tel?`<div class="fac-meta-line">📞 ${f.paciente_tel}</div>`:''}
+          ${f.paciente_email?`<div class="fac-meta-line">📧 ${f.paciente_email}</div>`:''}
+        </div>
+        <div class="fac-meta-box">
+          <div class="fac-meta-title">📋 Detalles</div>
+          <div class="fac-meta-line"><b>Dentista:</b> ${f.dentista_nombre||'—'}</div>
+          <div class="fac-meta-line"><b>Fecha:</b> ${fmtDisp(f.fecha)}</div>
+          <div class="fac-meta-line"><b>Método de pago:</b> ${f.metodo_pago||'—'}</div>
+          <div class="fac-meta-line"><b>Estado:</b> ${f.estado}</div>
+        </div>
+      </div>
+      <table class="fac-table">
+        <thead><tr><th>#</th><th>Descripción del servicio</th><th style="text-align:center">Cant.</th><th style="text-align:right">Precio unit.</th><th style="text-align:right">Subtotal</th></tr></thead>
+        <tbody>
+          ${items.map((it,idx)=>`<tr><td style="color:var(--text-soft);text-align:center">${idx+1}</td><td style="font-weight:600">${esc(it.desc)}</td><td style="text-align:center">${it.qty||1}</td><td style="text-align:right">${fmt(it.price||0)}</td><td style="text-align:right;font-weight:700">${fmt((it.qty||1)*(it.price||0))}</td></tr>`).join('')}
+        </tbody>
+      </table>
+      <div class="fac-totals">
+        <div class="fac-total-row"><span style="color:var(--text-soft);min-width:100px;text-align:right">Subtotal</span><span style="min-width:90px;text-align:right;font-weight:600">${fmt(sub)}</span></div>
+        <div class="fac-total-row"><span style="color:var(--text-soft);min-width:100px;text-align:right">IVA (13%)</span><span style="min-width:90px;text-align:right;font-weight:600">${fmt(iva)}</span></div>
+        <div class="fac-total-row big"><span style="color:var(--navy)">Total</span><span style="color:var(--aqua)">${fmt(total)}</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+        <div class="fac-meta-box">
+          <div class="fac-meta-title">💳 Pago</div>
+          <div class="fac-meta-line"><b>Método:</b> ${f.metodo_pago||'—'}</div>
+          <div class="fac-meta-line"><b>IBAN:</b> CR00 0000 0000 0000 0000 00</div>
+        </div>
+        <div class="fac-meta-box">
+          <div class="fac-meta-title">📞 Contacto clínica</div>
+          <div class="fac-meta-line">+506 2222-3333</div>
+          <div class="fac-meta-line">citas@purasonrisa.cr</div>
+          <div class="fac-meta-line">San José, Costa Rica</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;text-align:center">
+        <div style="font-size:10px;color:var(--text-soft);line-height:1.8">
+          <span style="color:var(--aqua);font-weight:700">Pura Sonrisa</span> · Clínica Dental · Documento válido oficialmente<br>
+          Gracias por confiar en nosotros. Para dudas contáctenos al +506 2222-3333.
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  document.getElementById('fac-det-body').innerHTML=html;
+  document.getElementById('fac-det-foot').innerHTML=`
+    <button class="btn" onclick="closeModal('modal-fac-det')">Cerrar</button>
+    ${f.estado==='pendiente'?`<button class="btn btn-success" onclick="cobrarFactura(${f.id});closeModal('modal-fac-det')">✓ Marcar pagada</button>`:''}
+    <button class="btn btn-gold" onclick="imprimirFactura()">🖨 Imprimir / PDF</button>`;
+  document.getElementById('modal-fac-det').classList.add('open');
+}
+
+function imprimirFactura(){
+  const el=document.getElementById('fac-imprimible');
+  if(!el){toast('Abre primero una factura','⚠️');return;}
+  const pz=document.getElementById('print-zone');
+  pz.innerHTML=el.outerHTML;
+  pz.style.display='block';
+  window.print();
+  setTimeout(()=>{pz.style.display='none';pz.innerHTML='';},2000);
+}
+
+function cobrarFactura(id){DB.update('facturas',id,{estado:'pagada'});toast('Factura marcada como pagada ✓');renderFacturas();}
+
+// ── DOCTORES ──
+function renderDoctores(){
+  const doctors=DB.get('usuarios').filter(u=>(u.rol==='doctor'||u.rol==='admin')&&u.activo&&u.nombre);
+  const colors=['linear-gradient(135deg,#0D2B45,#1A3D5C)','linear-gradient(135deg,#1AAFB9,#0E8F99)','linear-gradient(135deg,#7C5CBF,#5A3A9F)','linear-gradient(135deg,#2E9E6B,#1a7a50)'];
+  const emojis=['👨‍⚕️','👩‍⚕️','🦷','👨‍🔬'];
+  document.getElementById('doctors-list').innerHTML=doctors.length?doctors.map((d,i)=>{
+    const emo=d.emoji||emojis[i%emojis.length];
+    const bg=colors[i%colors.length];
+    return`
+    <div class="doctor-card" onclick="">
+      <div class="doctor-avatar" style="background:${bg}">
+        <span style="font-size:72px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.2))">${emo}</span>
+      </div>
+      <div class="doctor-body">
+        <div class="doctor-name">${d.nombre}</div>
+        <div class="doctor-spec">🦷 ${d.especialidad||'Odontología General'}</div>
+        ${d.licencia?`<div class="doctor-info">🪪 Lic. ${d.licencia}</div>`:''}
+        ${d.bio?`<div class="doctor-info" style="margin-top:7px">${d.bio}</div>`:''}
+        ${d.horario?`<div class="doctor-info">🕐 ${d.horario}</div>`:''}
+        <button class="btn doctor-btn" onclick="event.stopPropagation();openBookingDoctor('${d.nombre.replace(/'/g,"\\'")}','${d.especialidad||'Odontología General'}')">
+          📅 Agendar cita con este doctor
+        </button>
+      </div>
+    </div>`;
+  }).join(''):`<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">👨‍⚕️</div><div class="es-text">No hay doctores registrados aún.</div></div>`;
+}
+
+// ── BOOKING PÚBLICO ──
+function openBookingPublic(){
+  bkDoctorNombre='';
+  document.getElementById('bk-doc-title').textContent='Agendar cita en línea';
+  document.getElementById('bk-dentista-row').style.display='none';
+  document.getElementById('bk-dentista').value='';
+  document.getElementById('bk-nombre').value='';
+  document.getElementById('bk-tel').value='';
+  document.getElementById('bk-email').value='';
+  document.getElementById('bk-fecha').value='';
+  document.getElementById('bk-tipo').value='';
+  document.getElementById('bk-notas').value='';
+  document.getElementById('horas-disp').innerHTML='<span style="font-size:12px;color:var(--text-soft);align-self:center">Selecciona una fecha primero...</span>';
+  bkHoraSeleccionada='';
+  document.getElementById('booking-form').style.display='block';
+  document.getElementById('booking-success').style.display='none';
+  document.getElementById('booking-page').classList.add('open');
+}
+
+function openBookingDoctor(nombre,especialidad){
+  openBookingPublic();
+  bkDoctorNombre=nombre;
+  document.getElementById('bk-doc-title').textContent=`Cita con ${nombre}`;
+  document.getElementById('bk-dentista').value=nombre;
+  document.getElementById('bk-dentista-row').style.display='block';
+  document.getElementById('bk-notas').value=`Quiero una cita con ${nombre} (${especialidad}).`;
+}
+
+function closeBk(){
+  document.getElementById('booking-page').classList.remove('open');
+  document.getElementById('booking-form').style.display='block';
+  document.getElementById('booking-success').style.display='none';
+}
+
+function loadHorasDisponibles(){
+  const fecha=gv('bk-fecha');if(!fecha)return;
+  const ocupadas=DB.get('citas').filter(c=>c.fecha===fecha&&c.status!=='cancelada').map(c=>c.hora);
+  const todas=['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30'];
+  const libres=todas.filter(h=>!ocupadas.includes(h));
+  const el=document.getElementById('horas-disp');bkHoraSeleccionada='';
+  el.innerHTML=libres.length?libres.map(h=>`<button onclick="selHora('${h}',this)" style="padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;background:var(--white);color:var(--navy);font-family:'DM Sans',sans-serif;transition:all .15s">${h}</button>`).join(''):'<span style="font-size:12px;color:var(--text-soft)">Sin horas disponibles</span>';
+}
+
+function selHora(h,btn){
+  bkHoraSeleccionada=h;
+  document.querySelectorAll('#horas-disp button').forEach(b=>{b.style.background='var(--white)';b.style.borderColor='var(--border)';b.style.color='var(--navy)';});
+  btn.style.background='var(--aqua)';btn.style.borderColor='var(--aqua)';btn.style.color='#fff';
+}
+
+function enviarBooking(){
+  if(!gv('bk-nombre')||!gv('bk-tel')||!gv('bk-fecha')||!bkHoraSeleccionada||!gv('bk-tipo')){toast('Completa todos los campos requeridos','⚠️');return;}
+  const nombre=gv('bk-nombre');
+  const tel=gv('bk-tel').replace(/\D/g,'');
+  const fecha=gv('bk-fecha');
+  const hora=bkHoraSeleccionada;
+  const tipo=gv('bk-tipo');
+  const dentista=bkDoctorNombre?` con ${bkDoctorNombre}`:'';
+  const notas=gv('bk-notas');
+
+  DB.insert('citas',{paciente_nombre:nombre,paciente_tel:gv('bk-tel'),paciente_email:gv('bk-email'),fecha,hora,tipo,dentista_nombre:bkDoctorNombre||'Asignación pendiente',prioridad:'normal',notas,status:'pendiente'});
+  DB.insert('notificaciones',{titulo:`Cita online — ${nombre}`,mensaje:`${tipo} el ${fecha} a las ${hora}${dentista}`,tipo:'cita_online',prioridad:'pendiente',leida:0});
+
+  // Mensaje WhatsApp predeterminado
+  const msg=encodeURIComponent(`Hola Pura Sonrisa 🦷\n\nHe agendado una cita:\n📛 Nombre: ${nombre}\n📅 Fecha: ${fecha}\n🕐 Hora: ${hora}\n🦷 Tipo: ${tipo}${bkDoctorNombre?'\n👨‍⚕️ Doctor: '+bkDoctorNombre:''}\n\nPor favor confirmen mi cita. ¡Gracias!`);
+  const waNum='50622223333';// Número de la clínica (editable)
+  const waLink=`https://wa.me/${waNum}?text=${msg}`;
+
+  document.getElementById('bk-wa-link').innerHTML=`<a href="${waLink}" target="_blank" class="btn btn-success" style="justify-content:center;width:100%;font-size:13px;padding:12px">📲 Enviar confirmación por WhatsApp</a>`;
+  document.getElementById('booking-form').style.display='none';
+  document.getElementById('booking-success').style.display='block';
+}
+
+// ── WHATSAPP ──
+function renderWhatsApp(){
+  const manana=new Date();manana.setDate(manana.getDate()+1);const fManana=fmtDate(manana);
+  const citas=DB.get('citas').filter(c=>c.fecha===fManana&&c.status!=='cancelada');
+  const el=document.getElementById('wa-citas-manana');
+  if(!citas.length){el.innerHTML=`<div class="empty-state"><div class="es-icon">📅</div><div class="es-text">Sin citas para mañana</div></div>`;return;}
+  el.innerHTML=citas.map(c=>`<div class="wa-item"><div><div style="font-size:12px;font-weight:700">${c.paciente_nombre}</div><div style="font-size:11px;color:var(--text-soft)">${c.tipo} · ${c.hora}</div></div><button class="btn btn-sm btn-success" onclick="toast('Recordatorio enviado a ${(c.paciente_nombre||'').replace(/'/g,'&apos;')} ✓')">📱 Enviar</button></div>`).join('');
+}
+function enviarRecordatoriosBulk(){toast('Recordatorios enviados (modo demo) ✓');}
+
+// ── USUARIOS ──
+function renderUsuarios(){
+  if(!canAccess('usuarios')){document.getElementById('usuarios-list').innerHTML=`<div class="access-denied"><div class="icon">🔒</div><h3>Acceso restringido</h3><p>Solo administradores pueden gestionar usuarios.</p></div>`;return;}
+  const users=DB.get('usuarios');
+  const adicionales=users.filter(u=>!u.es_admin_principal);
+  document.getElementById('usr-sub').textContent=`${adicionales.length}/5 usuarios adicionales · Admin principal protegido`;
+  document.getElementById('usuarios-list').innerHTML=users.map((u,i)=>`
+    <div class="user-card">
+      <div class="user-av" style="background:${avatarColor(i)}">${(u.nombre||'U').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:700;color:var(--navy)">${u.nombre}</div>
+        <div style="font-size:12px;color:var(--text-soft)">${u.email} · ${u.especialidad||'—'} · Lic: ${u.licencia||'—'}</div>
+        <div style="margin-top:6px"><span class="pill" style="background:var(--aqua-light);color:#0A7A82">${u.rol}</span>${!u.activo?' <span class="pill p-cancel">Inactivo</span>':''}</div>
+      </div>
+      ${u.es_admin_principal?'<span class="pill" style="background:var(--gold-light);color:var(--gold)">Admin principal</span>':
+      `<button class="btn btn-sm" onclick="toggleUserActivo(${u.id},${u.activo})" style="margin-right:6px">${u.activo?'Desactivar':'Activar'}</button><button class="btn btn-sm btn-danger" onclick="eliminarUsuario(${u.id})">Eliminar</button>`}
+    </div>`).join('');
+}
+
+function toggleUserActivo(id,activo){DB.update('usuarios',id,{activo:activo?0:1});toast('Usuario actualizado ✓');renderUsuarios();}
+function eliminarUsuario(id){if(!confirm('¿Eliminar este usuario?'))return;DB.del('usuarios',id);toast('Usuario eliminado ✓');renderUsuarios();}
+
+function openNuevoUsuario(){
+  if(!canAccess('usuarios')){toast('Sin permiso','🔒');return;}
+  const users=DB.get('usuarios');
+  const adicionales=users.filter(u=>!u.es_admin_principal);
+  if(adicionales.length>=5){toast('Límite de 5 usuarios adicionales alcanzado','⚠️');return;}
+  ['nu-nombre','nu-email','nu-pass','nu-esp','nu-lic'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('nu-limit-msg').textContent=`${adicionales.length}/5 usuarios adicionales`;
+  document.getElementById('modal-usuario').classList.add('open');
+}
+function guardarUsuario(){
+  const email=gv('nu-email').trim().toLowerCase();
+  if(!gv('nu-nombre')||!email||!gv('nu-pass')){toast('Completa todos los campos requeridos','⚠️');return;}
+  const existing=DB.get('usuarios').find(u=>u.email.toLowerCase()===email);
+  if(existing){toast('Este correo ya está registrado','⚠️');return;}
+  const adicionales=DB.get('usuarios').filter(u=>!u.es_admin_principal);
+  if(adicionales.length>=5){toast('Límite de 5 usuarios adicionales alcanzado','⚠️');return;}
+  DB.insert('usuarios',{nombre:gv('nu-nombre'),email,password:gv('nu-pass'),rol:gv('nu-rol'),especialidad:gv('nu-esp'),licencia:gv('nu-lic'),activo:1,emoji:'👨‍⚕️',bio:'',horario:''});
+  closeModal('modal-usuario');toast('Usuario creado ✓');renderUsuarios();loadDentistasSelects();
+}
+
+// ── WIZARDS ──
+// CITA
+function openNuevaCita(){cStep=1;['c-nombre','c-tel','c-email','c-alerg','c-notas'].forEach(id=>document.getElementById(id).value='');document.getElementById('c-tipo').value='';document.getElementById('c-prio').value='normal';document.getElementById('c-fecha').value=today();document.getElementById('c-hora').value='09:00';cGoStep(1);document.getElementById('modal-cita').classList.add('open');}
+function cGoStep(n){cStep=n;for(let i=1;i<=3;i++){document.getElementById('cws'+i).style.display=i===n?'block':'none';document.getElementById('cs'+i+'t').className='step'+(i<n?' done':i===n?' active':'');}document.getElementById('c-back').style.display=n>1?'':'none';document.getElementById('c-next').textContent=n===3?'✅ Guardar cita':'Siguiente →';}
+function cNext(){
+  if(cStep===1){if(!gv('c-nombre').trim()){toast('Ingresa el nombre','⚠️');return;}if(!gv('c-tel').trim()){toast('Ingresa el teléfono','⚠️');return;}cGoStep(2);}
+  else if(cStep===2){if(!gv('c-fecha')){toast('Selecciona la fecha','⚠️');return;}if(!gv('c-hora')){toast('Selecciona la hora','⚠️');return;}if(!gv('c-tipo')){toast('Selecciona el tipo','⚠️');return;}
+    const sel=document.getElementById('c-dentista');
+    document.getElementById('c-conf').innerHTML=confItem('Paciente',gv('c-nombre'))+confItem('Teléfono',gv('c-tel'))+confItem('Fecha',fmtDisp(gv('c-fecha')))+confItem('Hora',gv('c-hora'))+confItem('Tipo',gv('c-tipo'))+confItem('Dentista',(sel.options[sel.selectedIndex]?.dataset.nombre||sel.value))+confItem('Prioridad',gv('c-prio'));
+    cGoStep(3);}
+  else{saveCita();}
+}
+function cBack(){if(cStep>1)cGoStep(cStep-1);}
+function saveCita(){
+  const sel=document.getElementById('c-dentista');
+  const data={paciente_nombre:gv('c-nombre'),paciente_tel:gv('c-tel'),paciente_email:gv('c-email'),paciente_alerg:gv('c-alerg'),fecha:gv('c-fecha'),hora:gv('c-hora'),tipo:gv('c-tipo'),dentista_id:sel.value,dentista_nombre:(sel.options[sel.selectedIndex]?.dataset.nombre||''),prioridad:gv('c-prio'),notas:gv('c-notas'),status:'pendiente'};
+  DB.insert('citas',data);
+  DB.insert('notificaciones',{titulo:`Nueva cita — ${data.paciente_nombre}`,mensaje:`${data.tipo} el ${data.fecha} a las ${data.hora}`,tipo:'cita',prioridad:'pendiente',leida:0});
+  closeModal('modal-cita');toast('¡Cita guardada! 🦷');renderDash();
+  if(document.getElementById('page-agenda').classList.contains('active'))renderAgenda();
+}
+
+function openDetCita(id){
+  const cita=DB.get('citas').find(x=>x.id==id);if(!cita)return;
+  document.getElementById('det-body').innerHTML=`
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><div style="width:52px;height:52px;border-radius:50%;background:var(--aqua-light);display:flex;align-items:center;justify-content:center;font-size:24px">🦷</div>
+    <div><div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700">${cita.paciente_nombre}</div><div style="font-size:12px;color:var(--text-soft)">${cita.paciente_tel||''}</div><div style="margin-top:5px">${prioPill(cita.prioridad)} ${statPill(cita.status)}</div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px">
+      <div style="background:#F7F9FC;border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:10px;color:var(--text-soft);font-weight:700;text-transform:uppercase">📅 Fecha</div><div style="font-size:12px;font-weight:600;margin-top:2px">${fmtDisp(cita.fecha)}${isToday(cita.fecha)?'<span style="color:var(--aqua)"> — Hoy</span>':''}</div></div>
+      <div style="background:#F7F9FC;border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:10px;color:var(--text-soft);font-weight:700;text-transform:uppercase">🕐 Hora</div><div style="font-size:14px;font-weight:700;font-family:'Playfair Display',serif;margin-top:2px">${cita.hora}</div></div>
+      <div style="background:#F7F9FC;border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:10px;color:var(--text-soft);font-weight:700;text-transform:uppercase">🦷 Tipo</div><div style="font-size:12px;font-weight:600;margin-top:2px">${cita.tipo}</div></div>
+      <div style="background:#F7F9FC;border-radius:8px;padding:10px;border:1px solid var(--border)"><div style="font-size:10px;color:var(--text-soft);font-weight:700;text-transform:uppercase">👩‍⚕️ Dentista</div><div style="font-size:12px;font-weight:600;margin-top:2px">${cita.dentista_nombre||'—'}</div></div>
+    </div>${cita.notas?`<div style="background:#F7F9FC;border-radius:8px;padding:10px;font-size:12px;border:1px solid var(--border)"><b>Notas:</b> ${cita.notas}</div>`:''}`;
+  document.getElementById('det-foot').innerHTML=`
+    <button class="btn" onclick="closeModal('modal-det')">Cerrar</button>
+    ${cita.status==='pendiente'?`<button class="btn btn-aqua" onclick="cambiarStatusCita(${cita.id},'confirmada')">✓ Confirmar</button>`:''}
+    ${cita.status!=='completada'&&cita.status!=='cancelada'?`<button class="btn btn-primary" onclick="cambiarStatusCita(${cita.id},'completada')">✅ Completar</button>`:''}
+    <button class="btn btn-danger" onclick="cambiarStatusCita(${cita.id},'cancelada')">✕ Cancelar</button>`;
+  document.getElementById('modal-det').classList.add('open');
+}
+function cambiarStatusCita(id,st){
+  DB.update('citas',id,{status:st});
+  if(st==='completada'){const c=DB.get('citas').find(x=>x.id==id);if(c&&c.paciente_id)DB.insert('historial',{paciente_id:c.paciente_id,fecha:c.fecha,tipo:c.tipo,descripcion:'Cita completada.',color:'#2E9E6B'});}
+  closeModal('modal-det');
+  const msgs={confirmada:'Cita confirmada ✓',completada:'Cita completada ✅',cancelada:'Cita cancelada'};
+  toast(msgs[st]||st);renderDash();
+  if(document.getElementById('page-agenda').classList.contains('active'))renderAgenda();
+}
+
+// PACIENTE
+function openNuevoPaciente(){ppStep=1;['pp-nombre','pp-ced','pp-tel','pp-email','pp-dir','pp-alerg','pp-meds','pp-antec'].forEach(id=>document.getElementById(id).value='');document.getElementById('pp-sexo').value='';document.getElementById('pp-motivo').value='';document.getElementById('pp-nacimiento').value='';ppGoStep(1);document.getElementById('modal-paciente').classList.add('open');}
+function ppGoStep(n){ppStep=n;for(let i=1;i<=3;i++){document.getElementById('pws'+i).style.display=i===n?'block':'none';document.getElementById('pp'+i+'t').className='step'+(i<n?' done':i===n?' active':'');}document.getElementById('pp-back').style.display=n>1?'':'none';document.getElementById('pp-next').textContent=n===3?'✅ Registrar paciente':'Siguiente →';}
+function ppNext(){
+  if(ppStep===1){if(!gv('pp-nombre').trim()){toast('Ingresa el nombre','⚠️');return;}if(!gv('pp-tel').trim()){toast('Ingresa el teléfono','⚠️');return;}ppGoStep(2);}
+  else if(ppStep===2){if(!gv('pp-alerg').trim()){toast('Indica las alergias','⚠️');return;}
+    document.getElementById('pp-conf-personal').innerHTML=confItem('Nombre',gv('pp-nombre'))+confItem('Cédula',gv('pp-ced'))+confItem('Teléfono',gv('pp-tel'))+confItem('Sexo',gv('pp-sexo'));
+    document.getElementById('pp-conf-medico').innerHTML=confItem('Motivo',gv('pp-motivo'))+confItem('Alergias',gv('pp-alerg'))+confItem('Medicamentos',gv('pp-meds')||'Ninguno');
+    ppGoStep(3);}
+  else{savePaciente();}
+}
+function ppBack(){if(ppStep>1)ppGoStep(ppStep-1);}
+function savePaciente(){
+  const data={nombre:gv('pp-nombre'),cedula:gv('pp-ced'),fecha_nacimiento:gv('pp-nacimiento'),sexo:gv('pp-sexo'),telefono:gv('pp-tel'),email:gv('pp-email'),direccion:gv('pp-dir'),alergias:gv('pp-alerg'),medicamentos:gv('pp-meds'),hta:gv('pp-hta'),diabetes:gv('pp-dm'),antecedentes:gv('pp-antec'),motivo:gv('pp-motivo'),status:'Nuevo'};
+  const p=DB.insert('pacientes',data);
+  DB.insert('historial',{paciente_id:p.id,fecha:today(),tipo:'Registro inicial',descripcion:`Motivo: ${data.motivo||'Revisión general'}`,color:'#1AAFB9'});
+  closeModal('modal-paciente');toast('¡Paciente registrado! 👤');renderPacientes();
+}
+
+// TRATAMIENTO
+function openNuevoTratamiento(){txStep=1;['tx-pac','tx-diag','tx-mats'].forEach(id=>document.getElementById(id).value='');document.getElementById('tx-tipo').value='';document.getElementById('tx-inicio').value=today();txGoStep(1);document.getElementById('modal-tratamiento').classList.add('open');}
+function txGoStep(n){txStep=n;for(let i=1;i<=3;i++){document.getElementById('txws'+i).style.display=i===n?'block':'none';document.getElementById('tx'+i+'t').className='step'+(i<n?' done':i===n?' active':'');}document.getElementById('tx-back').style.display=n>1?'':'none';document.getElementById('tx-next').textContent=n===3?'✅ Crear plan':'Siguiente →';}
+function txNext(){
+  if(txStep===1){if(!gv('tx-pac').trim()){toast('Ingresa el nombre del paciente','⚠️');return;}if(!gv('tx-tipo')){toast('Selecciona el tipo','⚠️');return;}txGoStep(2);}
+  else if(txStep===2){if(!gv('tx-costo')){toast('Ingresa el costo','⚠️');return;}
+    const sel=document.getElementById('tx-dent');
+    document.getElementById('tx-conf').innerHTML=confItem('Paciente',gv('tx-pac'))+confItem('Tratamiento',gv('tx-tipo'))+confItem('Inicio',fmtDisp(gv('tx-inicio')))+confItem('Sesiones',gv('tx-sesiones'))+confItem('Costo','₡'+(parseInt(gv('tx-costo'))||0).toLocaleString('es-CR'))+confItem('Dentista',(sel.options[sel.selectedIndex]?.dataset.nombre||sel.value));
+    txGoStep(3);}
+  else{saveTratamiento();}
+}
+function txBack(){if(txStep>1)txGoStep(txStep-1);}
+function saveTratamiento(){
+  const sel=document.getElementById('tx-dent');
+  const data={paciente_nombre:gv('tx-pac'),tipo:gv('tx-tipo'),inicio:gv('tx-inicio'),sesiones_total:parseInt(gv('tx-sesiones'))||1,sesiones_actual:0,costo:parseInt(gv('tx-costo'))||0,forma_pago:gv('tx-pago'),dentista_id:sel.value,dentista_nombre:(sel.options[sel.selectedIndex]?.dataset.nombre||''),diagnostico:gv('tx-diag'),materiales:gv('tx-mats'),status:'activo'};
+  DB.insert('tratamientos',data);
+  closeModal('modal-tratamiento');toast('¡Plan de tratamiento creado! 🦷');renderTratamientos();
+}
+
+// FACTURA
+function openNuevaFactura(){
+  if(!canAccess('finanzas')){toast('Sin permiso para crear facturas','🔒');return;}
+  ffStep=1;ffItems=[{desc:'',qty:1,price:0}];
+  ['ff-cliente','ff-ced','ff-tel','ff-email'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ff-pago').value='';
+  document.getElementById('ff-fecha').value=today();
+  renderFfItems();ffGoStep(1);document.getElementById('modal-factura').classList.add('open');
+}
+function ffGoStep(n){ffStep=n;for(let i=1;i<=3;i++){document.getElementById('ffws'+i).style.display=i===n?'block':'none';document.getElementById('ff'+i+'t').className='step'+(i<n?' done':i===n?' active':'');}document.getElementById('ff-back').style.display=n>1?'':'none';document.getElementById('ff-next').textContent=n===3?'✅ Emitir factura':'Siguiente →';}
+function ffNext(){
+  if(ffStep===1){if(!gv('ff-cliente').trim()){toast('Ingresa el nombre','⚠️');return;}if(!gv('ff-pago')){toast('Selecciona método de pago','⚠️');return;}ffGoStep(2);}
+  else if(ffStep===2){const valid=ffItems.filter(i=>i.desc.trim()&&i.price>0);if(!valid.length){toast('Agrega al menos un servicio con precio','⚠️');return;}
+    const sub=ffItems.reduce((s,i)=>s+i.qty*i.price,0);const iva=Math.round(sub*.13);const tot=sub+iva;
+    const sel=document.getElementById('ff-dent');
+    document.getElementById('ff-conf-cliente').innerHTML=confItem('Paciente',gv('ff-cliente'))+confItem('Método de pago',gv('ff-pago'))+confItem('Fecha',fmtDisp(gv('ff-fecha')))+confItem('Estado',gv('ff-estado'));
+    document.getElementById('ff-conf-items').innerHTML=ffItems.filter(i=>i.desc.trim()).map(i=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border)"><span>${i.desc}${i.qty>1?' ×'+i.qty:''}</span><span style="font-weight:700">₡${(i.qty*i.price).toLocaleString('es-CR')}</span></div>`).join('');
+    document.getElementById('ff-conf-total').textContent='₡'+tot.toLocaleString('es-CR');ffGoStep(3);}
+  else{saveFactura();}
+}
+function ffBack(){if(ffStep>1)ffGoStep(ffStep-1);}
+function addFfItem(){ffItems.push({desc:'',qty:1,price:0});renderFfItems();}
+function removeFfItem(i){if(ffItems.length>1){ffItems.splice(i,1);renderFfItems();}else toast('Debe haber al menos una línea','⚠️');}
+function renderFfItems(){document.getElementById('ff-items-list').innerHTML=ffItems.map((it,i)=>`<div style="display:grid;grid-template-columns:1fr 50px 90px 28px;gap:5px;margin-bottom:7px;align-items:center"><input class="form-input" placeholder="Servicio" value="${esc(it.desc)}" oninput="ffItems[${i}].desc=this.value;updFfTotal()" style="font-size:12px"><input class="form-input" type="number" min="1" value="${it.qty}" oninput="ffItems[${i}].qty=parseInt(this.value)||1;updFfTotal()" style="font-size:12px;padding:9px 6px;text-align:center"><input class="form-input" type="number" min="0" value="${it.price||''}" placeholder="₡" oninput="ffItems[${i}].price=parseFloat(this.value)||0;updFfTotal()" style="font-size:12px;padding:9px 6px"><button class="btn btn-sm btn-danger" onclick="removeFfItem(${i})" style="padding:6px">✕</button></div>`).join('');updFfTotal();}
+function updFfTotal(){const sub=ffItems.reduce((s,i)=>s+i.qty*i.price,0);const iva=Math.round(sub*.13);const tot=sub+iva;const f=n=>'₡'+n.toLocaleString('es-CR');['ff-subtotal','ff-iva','ff-total'].forEach((id,idx)=>{const e=document.getElementById(id);if(e)e.textContent=f([sub,iva,tot][idx]);});}
+function saveFactura(){
+  const sub=ffItems.filter(i=>i.desc.trim()).reduce((s,i)=>s+i.qty*i.price,0);const iva=Math.round(sub*.13);const tot=sub+iva;
+  const sel=document.getElementById('ff-dent');
+  const allF=DB.get('facturas');
+  const numero='FAC-'+String(allF.length+1).padStart(4,'0');
+  DB.insert('facturas',{paciente_nombre:gv('ff-cliente'),paciente_cedula:gv('ff-ced'),paciente_tel:gv('ff-tel'),paciente_email:gv('ff-email'),dentista_id:sel.value,dentista_nombre:(sel.options[sel.selectedIndex]?.dataset.nombre||''),fecha:gv('ff-fecha'),metodo_pago:gv('ff-pago'),items:JSON.stringify(ffItems.filter(i=>i.desc.trim())),subtotal:sub,iva,total:tot,estado:gv('ff-estado'),numero});
+  closeModal('modal-factura');toast('¡Factura emitida! 🧾');renderFacturas();
+}
+
+// RECORDATORIO
+function openNuevoRecordatorio(){document.getElementById('rr-titulo').value='';document.getElementById('rr-msg').value='';document.getElementById('rr-fecha').value=today();document.getElementById('modal-recordatorio').classList.add('open');}
+function guardarRecordatorio(){
+  if(!gv('rr-titulo').trim()){toast('Ingresa un título','⚠️');return;}
+  DB.insert('notificaciones',{titulo:gv('rr-titulo'),mensaje:gv('rr-msg'),prioridad:gv('rr-prio'),fecha:gv('rr-fecha'),tipo:'info',leida:0});
+  closeModal('modal-recordatorio');toast('Recordatorio creado ✓');renderNotifs();
+}
+
+// PRODUCTO
+function openNuevoProducto(){['ip-name','ip-proveedor'].forEach(id=>document.getElementById(id).value='');document.getElementById('ip-cat').value='';document.getElementById('ip-stock').value='';document.getElementById('ip-min').value='';document.getElementById('ip-exp').value='';document.getElementById('modal-producto').classList.add('open');}
+function guardarProducto(){
+  if(!gv('ip-name').trim()||!gv('ip-cat')){toast('Completa nombre y categoría','⚠️');return;}
+  DB.insert('inventario',{nombre:gv('ip-name'),categoria:gv('ip-cat'),stock:parseInt(gv('ip-stock'))||0,stock_minimo:parseInt(gv('ip-min'))||5,unidad:'unidades',vencimiento:gv('ip-exp'),proveedor:gv('ip-proveedor')});
+  closeModal('modal-producto');toast('Producto agregado ✓');renderInv();
+}
+
+// ══ IA ══
+const AI_SYSTEM_PROMPTS={
+  libre:`Eres el asistente clínico de Pura Sonrisa, una clínica dental en Costa Rica. Tienes el conocimiento de un dentista general con especialidades en todas las áreas de odontología. Responde de manera natural y directa. Sé conciso cuando la pregunta es simple y detallado cuando el caso lo requiere. Siempre responde en español.`,
+  rx:`Eres un especialista en radiología dental en Pura Sonrisa, Costa Rica. Cuando analices una radiografía o descripción de hallazgos, sé específico y clínico en tu descripción. Da tu impresión diagnóstica diferencial y sugiere próximos pasos clínicos. Responde en español.`,
+  triaje:`Eres el sistema de triaje dental de Pura Sonrisa, Costa Rica. Clasifica: 🟢 No urgente / 🟡 Urgente (esta semana) / 🔴 Muy urgente (hoy) / 🚨 Emergencia (ahora). Explica por qué esa clasificación y qué hacer mientras llega. Responde en español.`,
+  plan:`Eres un consultor de planes de tratamiento dental en Pura Sonrisa, Costa Rica. Evalúa la coherencia y secuencia lógica, señala si falta algo importante e identifica posibles contraindicaciones. Responde en español.`
+};
+const AI_MODES_INFO={
+  libre:{name:'Chat libre',desc:'Cualquier consulta dental',icon:'💬',bg:'rgba(124,92,191,.12)'},
+  rx:{name:'Análisis dental',desc:'Radiografías y hallazgos',icon:'🩻',bg:'rgba(224,82,82,.12)'},
+  triaje:{name:'Triaje de síntomas',desc:'Clasificar urgencia',icon:'🩺',bg:'rgba(46,158,107,.12)'},
+  plan:{name:'Plan de tratamiento',desc:'Verificar coherencia',icon:'📋',bg:'rgba(26,175,185,.12)'}
+};
+function setAIMode(mode,btn){
+  aiMode=mode;
+  document.querySelectorAll('.ai-mode-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const m=AI_MODES_INFO[mode];
+  document.getElementById('ai-badge-icon').textContent=m.icon;
+  document.getElementById('ai-badge-icon').style.background=m.bg;
+  document.getElementById('ai-badge-name').textContent=m.name;
+  document.getElementById('ai-badge-desc').textContent=m.desc;
+  document.getElementById('ai-hint-mode').textContent=m.name;
+}
+function aiKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend();}}
+function sendQuickMsg(msg){document.getElementById('ai-welcome').style.display='none';addUserMsg(msg);sendToClaudeAPI(msg);}
+async function aiSend(){
+  if(aiThinking)return;
+  const inp=document.getElementById('ai-input');
+  const text=inp.value.trim();
+  if(!text&&!aiUploadFile)return;
+  const displayMsg=text+(aiUploadFile?`\n📎 ${aiUploadFile.name}`:'');
+  inp.value='';inp.style.height='auto';
+  document.getElementById('ai-welcome').style.display='none';
+  addUserMsg(displayMsg);
+  const fd=aiUploadB64?{b64:aiUploadB64,type:aiUploadFile.type,name:aiUploadFile.name}:null;
+  removeAIUpload();
+  await sendToClaudeAPI(text||'Analiza esta imagen dental.',fd);
+}
+function addUserMsg(text){
+  const chat=document.getElementById('ai-chat');
+  const time=new Date().toLocaleTimeString('es-CR',{hour:'2-digit',minute:'2-digit'});
+  const div=document.createElement('div');div.className='ai-msg user';
+  div.innerHTML=`<div><div class="ai-bubble user">${esc(text).replace(/\n/g,'<br>')}</div><div class="ai-time" style="text-align:right">${time}</div></div><div class="ai-msg-av user">👤</div>`;
+  chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+  aiConversationHistory.push({role:'user',content:text});
+}
+function addBotMsg(text){
+  const chat=document.getElementById('ai-chat');
+  const time=new Date().toLocaleTimeString('es-CR',{hour:'2-digit',minute:'2-digit'});
+  const div=document.createElement('div');div.className='ai-msg';
+  div.innerHTML=`<div class="ai-msg-av bot">🤖</div><div><div class="ai-bubble bot">${formatAIText(text)}</div><div class="ai-time">${time}</div></div>`;
+  chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+  aiConversationHistory.push({role:'assistant',content:text});
+}
+function formatAIText(text){
+  let h=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`(.*?)`/g,'<code>$1</code>');
+  h=h.replace(/^### (.+)$/gm,'<strong>$1</strong>').replace(/^## (.+)$/gm,'<strong>$1</strong>').replace(/^# (.+)$/gm,'<strong>$1</strong>');
+  const lines=h.split('\n');const result=[];let inList=false;
+  for(const line of lines){if(/^[•\-\*] /.test(line.trim())||/^\d+\. /.test(line.trim())){if(!inList){result.push('<ul>');inList=true;}result.push('<li>'+line.replace(/^[•\-\*\d\.] /,'').trim()+'</li>');}else{if(inList){result.push('</ul>');inList=false;}result.push(line);}}
+  if(inList)result.push('</ul>');
+  return result.join('\n').split('\n\n').map(p=>p.trim()?`<p>${p.replace(/\n/g,'<br>')}</p>`:'').join('');
+}
+function showThinkingIndicator(){const chat=document.getElementById('ai-chat');const div=document.createElement('div');div.className='ai-thinking ai-msg';div.id='ai-thinking';div.innerHTML=`<div class="ai-msg-av bot">🤖</div><div class="ai-bubble bot"><span style="font-size:11px;color:var(--text-soft)">Escribiendo...</span><div class="dots"><span></span><span></span><span></span></div></div>`;chat.appendChild(div);chat.scrollTop=chat.scrollHeight;}
+function removeThinkingIndicator(){const t=document.getElementById('ai-thinking');if(t)t.remove();}
+async function sendToClaudeAPI(userMessage,fileData=null){
+  aiThinking=true;
+  document.getElementById('ai-send-btn').disabled=true;
+  showThinkingIndicator();
+  const messages=[];
+  const historyToSend=aiConversationHistory.slice(-20);
+  for(const msg of historyToSend){if(msg.role==='user'&&msg.content===userMessage)continue;messages.push({role:msg.role,content:msg.content});}
+  const content=[];
+  if(fileData&&fileData.b64){content.push({type:'image',source:{type:'base64',media_type:fileData.type,data:fileData.b64}});content.push({type:'text',text:'[Imagen: '+fileData.name+']\n'+userMessage});}
+  else{content.push({type:'text',text:userMessage});}
+  messages.push({role:'user',content:content.length===1?content[0].text:content});
+  try{
+    const res=await fetch('/api/ia/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:AI_SYSTEM_PROMPTS[aiMode],messages})});
+    removeThinkingIndicator();
+    if(!res.ok){const err=await res.json().catch(()=>({}));addBotMsg('Error '+res.status+': '+(err.error||'Respuesta inesperada.'));}
+    else{const data=await res.json();const reply=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');addBotMsg(reply||'Respuesta vacía.');}
+  }catch(err){
+    removeThinkingIndicator();
+    addBotMsg('⚠️ No se pudo conectar con el servidor.\n\nPara usar la IA necesitas correr el servidor Node.js:\n\n1. npm install express cors\n2. ANTHROPIC_API_KEY=sk-ant-TUKEY node server.js\n3. Abre http://localhost:3001\n\nObtén tu API key en: https://console.anthropic.com');
+  }
+  aiThinking=false;
+  document.getElementById('ai-send-btn').disabled=false;
+}
+function aiFile(e){const file=e.target.files[0];if(!file)return;aiUploadFile=file;const reader=new FileReader();reader.onload=ev=>{aiUploadB64=ev.target.result.split(',')[1];document.getElementById('ai-upload-name').textContent=file.name;document.getElementById('ai-upload-prev').style.display='flex';};reader.readAsDataURL(file);e.target.value='';}
+function removeAIUpload(){aiUploadFile=null;aiUploadB64=null;document.getElementById('ai-upload-prev').style.display='none';}
+function clearAIChat(){if(!confirm('¿Limpiar la conversación?'))return;aiConversationHistory=[];document.getElementById('ai-chat').innerHTML=`<div id="ai-welcome" class="ai-welcome"><div class="ai-welcome-icon">🤖</div><div class="ai-welcome-title">Asistente Clínico Dental</div><div class="ai-welcome-sub">Soy tu asistente dental con IA. Puedo responder preguntas clínicas, ayudarte con dudas sobre tratamientos y revisar protocolos.</div><div class="ai-chips"><span class="ai-chip" onclick="sendQuickMsg('¿Cuál es el protocolo para una extracción dental simple?')">📋 Protocolo extracción</span><span class="ai-chip" onclick="sendQuickMsg('¿Qué antibióticos se usan en odontología?')">💊 Antibióticos</span><span class="ai-chip" onclick="sendQuickMsg('¿Cuáles son los pasos de una endodoncia?')">🦷 Endodoncia</span></div></div>`;toast('Conversación limpiada 🗑');}
+function exportarConvIA(){if(!aiConversationHistory.length){toast('No hay conversación para exportar','⚠️');return;}const txt=aiConversationHistory.map(m=>`[${m.role==='user'?'DOCTOR':'IA'}]:\n${m.content}`).join('\n\n---\n\n');const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='consulta-ia-dental.txt';a.click();toast('Conversación exportada ✓');}
+</script>
+</body>
+</html>
